@@ -165,7 +165,7 @@ export const ServiceDrawer: React.FC<ServiceDrawerProps> = ({ service, onClose }
             rel="noopener noreferrer"
             className="button button-primary text-xs py-2 px-4 gap-1.5 font-bold"
           >
-            Book This Scope <ArrowRight size={14} />
+            Book Scope <ArrowRight size={14} />
           </a>
         </div>
       </div>
