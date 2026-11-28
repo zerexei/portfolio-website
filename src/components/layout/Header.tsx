@@ -45,8 +45,7 @@ export const Header: React.FC = () => {
 
   const navLinks = [
     { name: "Portfolio", path: "/#case-studies" },
-    { name: "Solutions", path: "/#services" },
-    { name: "Process", path: "/#workflow" },
+    { name: "Services", path: routes.services.path },
     { name: routes.systemDesign.title, path: routes.systemDesign.path },
     { name: routes.articles.title, path: routes.articles.path },
     { name: routes.resume.title, path: routes.resume.path },
