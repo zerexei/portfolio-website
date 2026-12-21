@@ -224,7 +224,7 @@ export const ServiceFinder: React.FC<ServiceFinderProps> = ({ onOpenDrawer, cale
                 {results.length === 1 ? '1 scope matched' : `Top ${results.length} scopes matched`} · ordered by relevance
               </p>
               <div className="space-y-2.5">
-                {results.map(({ service, matchedOn }, idx) => (
+                {results.map(({ service, matchedOn }) => (
                   <div
                     key={service.id}
                     className="flex items-start gap-3 p-3 rounded-lg bg-card-nested border border-border hover:border-primary/30 transition-colors group"
