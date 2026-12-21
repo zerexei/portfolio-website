@@ -5,13 +5,13 @@ export function Hero() {
   return (
     <div className="flex flex-col md:flex-row items-center gap-10 pt-20">
       <div className="flex-1 space-y-6 text-center md:text-left">
-        <p className="text-primary text-sm font-semibold">{resumeData.name} · Independent Software Engineer</p>
+        <p className="text-primary text-sm font-semibold">{resumeData.name} · Product Engineer</p>
         <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight">
           I build web applications and <span className="text-primary">automate business workflows.</span>
         </h1>
         <p className="text-base md:text-lg leading-relaxed">
-          I help founders and teams launch products, connect their tools and improve existing software.
-          I’m based in the Philippines and work across frontend, backend and cloud infrastructure.
+          I help founders and teams launch products, connect their tools, and improve existing software.
+          I work across frontend, backend, and cloud infrastructure, with a focus on reliable, scalable applications.
         </p>
         <div className="flex flex-wrap gap-3 items-center justify-center md:justify-start">
           <a href="#contact" className="button button-primary">Discuss your project</a>

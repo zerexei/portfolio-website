@@ -9,7 +9,7 @@ export interface PageInfo {
 export const pages: Record<string, PageInfo> = {
   "/": {
     title: "Angelo Arcillas | Freelance Software Engineer",
-    description: "Independent software engineer in the Philippines building SaaS products, web applications, API integrations and real-time systems.",
+    description: "Freelance software engineer in the Philippines building SaaS products, web applications, API integrations and real-time systems.",
   },
   "/services": {
     title: "Freelance Software Development Services | Angelo Arcillas",
@@ -35,7 +35,7 @@ export function metadata(path: string, page?: PageInfo) {
   const description = page?.description ?? "The requested portfolio page could not be found.";
   const person = {
     "@type": "Person", name: resumeData.name, url: resumeData.website,
-    jobTitle: "Independent Software Engineer", sameAs: [resumeData.github, resumeData.linkedin],
+    jobTitle: "Product Engineer", sameAs: [resumeData.github, resumeData.linkedin],
   };
   const structured = page?.date
     ? { "@type": "Article", headline: title.split(" | Angelo Arcillas")[0], datePublished: page.date, url, author: person, description }

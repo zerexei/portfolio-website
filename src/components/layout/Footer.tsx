@@ -16,7 +16,7 @@ export const Footer: React.FC = () => {
               AD<span className="text-primary">.</span>
             </p>
             <p className="text-[var(--neutral-foreground)] text-sm max-w-sm">
-              Angelo Arcillas · Independent software engineer in the Philippines
+              Angelo Arcillas · Product Engineer based in the Philippines
             </p>
             <div className="pt-1">
               <Link
