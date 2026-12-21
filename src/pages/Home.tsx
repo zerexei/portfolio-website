@@ -19,13 +19,13 @@ export const Home: React.FC = () => {
   const calendlyUrl = resumeData.calendly;
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col [&>section:nth-of-type(odd)]:bg-card [&>section:nth-of-type(even)]:bg-background">
       <Section id="hero" className="border-b border-border">
         <Hero />
       </Section>
 
       <Section id="services"><Services /></Section>
-      <Section id="case-studies" className="bg-card/40"><PortfolioHub /></Section>
+      <Section id="case-studies"><PortfolioHub /></Section>
       <Section id="workflow"><Workflow /></Section>
 
       <Section id="insights" className="border-t border-border">
@@ -45,7 +45,7 @@ export const Home: React.FC = () => {
         </div>
       </Section>
 
-      <Section id="contact" className="bg-card text-center">
+      <Section id="contact" className="text-center">
         <div className="max-w-xl mx-auto space-y-8">
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
             Tell me what you’re working on.
