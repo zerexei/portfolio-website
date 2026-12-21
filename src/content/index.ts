@@ -35,7 +35,7 @@ const articleModules = import.meta.glob<MDXModule<ArticleFrontmatter>>(
 
 export const articles: ArticleFrontmatter[] = Object.values(articleModules).map(
   (mod) => mod.frontmatter
-);
+).sort((a, b) => b.date.localeCompare(a.date));
 
 export const getArticleBySlug = (slug?: string) => {
   if (!slug) return undefined;

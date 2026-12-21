@@ -7,9 +7,4 @@ declare module "*.mdx" {
   export default Component;
 }
 
-declare module "*.mdx" {
-  import type { ComponentType } from "react";
-  export const frontmatter: Record<string, unknown>;
-  const Component: ComponentType<Record<string, unknown>>;
-  export default Component;
-}
+declare const __PAGES__: Record<string, import("./metadata").PageInfo>;

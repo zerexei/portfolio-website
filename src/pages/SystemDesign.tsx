@@ -50,8 +50,7 @@ export const SystemDesign: React.FC = () => {
             <Cpu className="text-primary" size={32} /> System Design
           </h1>
           <p className="text-[var(--neutral-foreground)] text-lg">
-            Visualizing the components, failure boundaries, and execution models
-            of key backend infrastructures.
+            Explore how I approach real-time applications, integrations and background processing. These diagrams cover project implementations and design studies.
           </p>
         </div>
 

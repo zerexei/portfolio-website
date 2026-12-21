@@ -61,6 +61,7 @@ export const ArticleDetail: React.FC = () => {
         <article className="max-w-none pt-12 border-t border-border space-y-6">
           <ArticleContent components={mdxComponents} />
         </article>
+        <Link to="/services" className="inline-block text-primary font-semibold">Working on a similar problem? Explore my services →</Link>
       </div>
     </Section>
   );

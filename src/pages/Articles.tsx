@@ -14,8 +14,7 @@ export const Articles: React.FC = () => {
             Articles
           </h1>
           <p className="text-[var(--neutral-foreground)] text-lg">
-            Thoughts on backend engineering, system design, and the occasional
-            devops deep-dive.
+            Practical notes on building SaaS products, integrating APIs, improving performance and operating production software.
           </p>
         </div>
 

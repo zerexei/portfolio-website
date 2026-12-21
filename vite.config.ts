@@ -1,3 +1,5 @@
+import { metadataPlugin } from "./metadata-plugin.mjs"
+import { metadata, pages } from "./src/metadata"
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -17,6 +19,7 @@ export default defineConfig({
     }),
     react(),
     tailwindcss(),
+    metadataPlugin(pages, metadata),
   ],
   resolve: {
     alias: {

@@ -101,9 +101,9 @@ export const SystemDesignDetail: React.FC = () => {
         {/* Tradeoffs list */}
         {frontmatter.tradeoffs && frontmatter.tradeoffs.length > 0 && (
           <div className="space-y-6 pt-8 border-t border-border">
-            <h3 className="text-sm font-semibold text-[var(--neutral-foreground)] font-mono uppercase tracking-wider flex items-center gap-2">
+            <h2 className="text-sm font-semibold text-[var(--neutral-foreground)] font-mono uppercase tracking-wider flex items-center gap-2">
               <Cpu size={16} className="text-primary" /> Architectural Decisions & Trade-offs
-            </h3>
+            </h2>
             <ul className="space-y-4">
               {frontmatter.tradeoffs.map((item: string, i: number) => {
                 const parts = item.split(':** ');
@@ -127,6 +127,7 @@ export const SystemDesignDetail: React.FC = () => {
             </ul>
           </div>
         )}
+        <Link to="/services" className="inline-block text-primary font-semibold">Working on a similar problem? Explore my services →</Link>
       </div>
     </Section>
   );
