@@ -6,10 +6,7 @@ function ProjectCard({ project }: { project: Project }) {
   const details = project.featuredDetails;
   return (
     <article className="card p-5 md:p-7 space-y-4 min-w-0">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-xl font-bold">{project.title}</h3>
-        <span className="text-sm text-primary">{project.context ?? "Engineering project"}</span>
-      </div>
+      <h4 className="text-xl font-bold">{project.title}</h4>
       <p className="leading-relaxed">{project.description}</p>
       {project.hackathon && <p className="text-sm">{project.hackathon.join(" · ")}</p>}
       {project.screenshots && <Gallery images={project.screenshots} title={project.title} />}
@@ -38,21 +35,43 @@ function ProjectCard({ project }: { project: Project }) {
   );
 }
 
+const groups: Record<Project["group"], string> = {
+  professional: "Professional experience",
+  showcase: "Product and website showcases",
+  independent: "Independent products",
+  prototype: "Hackathons and prototypes",
+  tools: "Engineering tools and open source",
+};
+
 export function PortfolioHub() {
   return (
     <div className="space-y-6">
       <h2 className="text-3xl font-bold">Selected projects and experience</h2>
-      {projects.filter(p => p.id === "smicos").map(p => <ProjectCard key={p.id} project={p} />)}
-      <div className="grid md:grid-cols-2 gap-5">
-        {projects.filter(p => p.context && !p.featuredDetails).map(p => <ProjectCard key={p.id} project={p} />)}
-      </div>
-      {projects.filter(p => p.featuredDetails && p.id !== "smicos").map(p => <ProjectCard key={p.id} project={p} />)}
-      <details>
-        <summary className="cursor-pointer font-semibold text-primary">More engineering projects and open source</summary>
-        <div className="grid md:grid-cols-2 gap-4 mt-4">
-          {projects.filter(p => !p.context).map(p => <ProjectCard key={p.id} project={p} />)}
-        </div>
-      </details>
+      {Object.entries(groups).map(([group, title]) => {
+        const items = projects.filter(project => project.group === group);
+        if (!items.length) return null;
+        const cards = (
+          <div className={`grid gap-4 mt-4 ${items.length > 1 ? "md:grid-cols-2" : ""}`}>
+            {items.map(project => <ProjectCard key={project.id} project={project} />)}
+          </div>
+        );
+        if (group === "professional" || group === "showcase") {
+          return (
+            <section key={title}>
+              <h3 className="text-xl font-semibold">{title}</h3>
+              {cards}
+            </section>
+          );
+        }
+        return (
+          <details key={title} className="border-t border-border pt-4">
+            <summary className="cursor-pointer text-primary">
+              <h3 className="inline font-semibold">{title} ({items.length})</h3>
+            </summary>
+            {cards}
+          </details>
+        );
+      })}
     </div>
   );
 }

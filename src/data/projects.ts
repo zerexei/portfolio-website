@@ -6,7 +6,7 @@ export interface Screenshot {
 export interface Project {
   id: string;
   title: string;
-  context?: string;
+  group: "professional" | "showcase" | "independent" | "prototype" | "tools";
   description: string;
   tech: string[];
   github?: string;
@@ -26,7 +26,7 @@ export const projects: Project[] = [
   // ─── Featured System Case Studies ───
   {
     id: "smicos",
-    context: "Professional experience",
+    group: "professional",
     title: "Smicos",
     description:
       "I led development of a multi-tenant customer engagement platform connecting 8+ CRM and social platforms in one real-time workspace.",
@@ -55,7 +55,7 @@ export const projects: Project[] = [
   },
   {
     id: "ad-publish",
-    context: "Independent project",
+    group: "independent",
     title: "AD. Publish",
     description:
       "I built a job processing system to explore how publishing workflows recover from worker crashes, duplicate messages and API limits.",
@@ -77,7 +77,7 @@ export const projects: Project[] = [
   },
   {
     id: "ad-sentry",
-    context: "Independent project",
+    group: "independent",
     title: "AD. Sentry",
     description:
       "I built a monitoring application to group recurring errors, investigate issues and generate operational reports.",
@@ -106,7 +106,7 @@ export const projects: Project[] = [
   },
   {
     id: "ad-sentinel",
-    context: "Hackathon prototype",
+    group: "prototype",
     title: "AD. Sentinel",
     description:
       "A hackathon prototype exploring how emergency teams could review flood risk, consult operating procedures and approve notifications.",
@@ -140,7 +140,7 @@ export const projects: Project[] = [
   // ─── Other Shipped Products & Repos ───
   {
     id: "centro",
-    context: "Product showcase",
+    group: "showcase",
     title: "Centro Workspace",
     description:
       "A shared workspace for attendance, project tracking, billing and client access.",
@@ -156,7 +156,7 @@ export const projects: Project[] = [
   },
   {
     id: "kape-calle",
-    context: "Website showcase",
+    group: "showcase",
     title: "Kape Calle",
     description:
       "A responsive coffee shop storefront with product options, branch details and an ordering interface.",
@@ -170,6 +170,7 @@ export const projects: Project[] = [
   },
   {
     id: "resilient-http-client",
+    group: "tools",
     title: "Resilient HTTP Client",
     description:
       "An asynchronous Python HTTP client built for resilient service-to-service communication, using Circuit Breakers, Retry Policies, Fallbacks, and a Redis Failure Store.",
@@ -178,6 +179,7 @@ export const projects: Project[] = [
   },
   {
     id: "ad-routine",
+    group: "tools",
     title: "AD. Routine",
     description:
       "A deterministic scheduling engine and routine coordinator with capacity-aware planning, state-machine synchronization, and Redis concurrency locking.",
@@ -186,6 +188,7 @@ export const projects: Project[] = [
   },
   {
     id: "observability",
+    group: "tools",
     title: "Observability Stack",
     description:
       "Centralized telemetry and observability setup utilizing OpenTelemetry and the LGTP stack (Loki, Grafana, Tempo, Prometheus) to trace latency and monitor error rates in real-time.",
@@ -201,6 +204,7 @@ export const projects: Project[] = [
   },
   {
     id: "second-brain",
+    group: "tools",
     title: "Second Brain",
     description:
       "A backend engineering knowledge base covering distributed system architecture, failure recovery patterns, system design, and technical decision-making.",
@@ -209,6 +213,7 @@ export const projects: Project[] = [
   },
   {
     id: "php-core",
+    group: "tools",
     title: "PHP-Core Framework",
     description:
       "A lightweight, zero-dependency PHP 8.2+ MVC framework implementing a service container, request router, PDO query builder, model abstractions, and middleware pipelines.",
@@ -217,6 +222,7 @@ export const projects: Project[] = [
   },
   {
     id: "botman-drivers",
+    group: "tools",
     title: "BotMan Driver Integrations",
     description:
       "Multi-platform messaging drivers extending the BotMan framework to enable integrations with Web, Messenger, Viber, and WhatsApp.",
@@ -225,6 +231,7 @@ export const projects: Project[] = [
   },
   {
     id: "p2p-transfer",
+    group: "tools",
     title: "P2P File Transfer",
     description:
       "A peer-to-peer web tool built with WebRTC and React to enable file transfers between browsers.",
