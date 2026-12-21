@@ -2,9 +2,8 @@ import { Link } from "react-router-dom";
 import { projects, type Project } from "../../data/projects";
 import { Gallery } from "./Gallery";
 
-const featured = projects.filter(p => p.group === "independent" || p.group === "prototype");
+const featured = projects.filter(p => p.group === "professional" || p.group === "independent" || p.group === "prototype");
 const showcases = projects.filter(p => p.group === "showcase");
-const professionalProjects = projects.filter(p => p.group === "professional");
 const more = projects.filter(p => p.group === "tools");
 
 function ProjectRow({ project }: { project: Project }) {
@@ -66,9 +65,6 @@ export function PortfolioHub() {
             {project.screenshots && <Gallery images={project.screenshots} title={project.title} />}
           </article>
         ))}
-      </div>
-      <div className="border-t border-border divide-y divide-border">
-        {professionalProjects.map(project => <ProjectRow key={project.id} project={project} />)}
       </div>
       <details className="border-t border-border pt-4">
         <summary className="cursor-pointer font-semibold text-primary">More projects and open source ({more.length})</summary>
