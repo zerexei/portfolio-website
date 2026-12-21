@@ -58,7 +58,7 @@ export const projects: Project[] = [
     group: "independent",
     title: "AD. Publish",
     description:
-      "I built a job processing system to explore how publishing workflows recover from worker crashes, duplicate messages and API limits.",
+      "I built a background job engine that saves progress so publishing tasks can resume after a worker crashes or an API hits its rate limit.",
     tech: ["Python", "FastAPI", "Redis", "PostgreSQL", "OpenTelemetry", "Grafana", "Traefik", "Docker"],
     github: "https://github.com/adrelle-invent/publish",
     demo: "https://adrelle-invent.github.io/publish",
@@ -80,7 +80,7 @@ export const projects: Project[] = [
     group: "independent",
     title: "AD. Sentry",
     description:
-      "I built a monitoring application to group recurring errors, investigate issues and generate operational reports.",
+      "I built a monitoring platform that groups recurring errors into incidents and generates reports without interrupting log collection.",
     tech: ["React.js", "Python", "FastAPI", "PostgreSQL", "Redis", "ReportLab", "Traefik", "Docker"],
     github: "https://github.com/adrelle-invent/sentry",
     demo: "https://adrelle-invent.github.io/sentry/",
@@ -109,7 +109,7 @@ export const projects: Project[] = [
     group: "prototype",
     title: "AD. Sentinel",
     description:
-      "A hackathon prototype exploring how emergency teams could review flood risk, consult operating procedures and approve notifications.",
+      "I prototyped an AI assistant that combines flood risk data with operating procedures and routes draft warnings to a human reviewer.",
     tech: ["Python", "FastAPI", "React.js", "Snowflake", "Celery", "Redis", "WebSockets"],
     github: "https://github.com/adrelle-invent/sentinel",
     screenshots: [
