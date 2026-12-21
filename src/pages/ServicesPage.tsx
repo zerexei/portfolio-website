@@ -7,12 +7,32 @@ import { estimate } from "../utils/estimate";
 import { matchServices } from "../utils/matchServices";
 import { useState } from "react";
 
+const displayOrder = [
+  "mvp-build", "feature-development", "internal-tools-dashboards-automation", "business-website", "landing-page-build",
+  "api-webhook-integration", "subscription-billing-setup", "data-cleanup-structure-import-export", "tool-platform-migration", "ai-search-workflows",
+  "bug-broken-feature-fix", "speed-page-load-fix", "webhook-form-reliability-fix", "frontend-ui-design-system-polish", "software-reliability-audit", "legacy-code-rescue",
+  "website-launch-server-setup", "observability-monitoring-setup", "unfinished-project-handover", "website-app-care-plan",
+];
+
 export function ServicesPage() {
   const [params, setParams] = useSearchParams();
   const [query, setQuery] = useState(params.get("q") ?? "");
   const family = params.get("family");
   const active = SERVICES.find(s => s.slug === params.get("slug"));
   const matches = matchServices(SERVICES.filter(s => !family || s.family === family), query);
+
+  const searching = Boolean(query.trim());
+  const groups = Object.entries(families).map(([key, info], index) => {
+    const items = matches.filter(service => service.family === key);
+    if (!searching) {
+      items.sort((a, b) => displayOrder.indexOf(a.slug) - displayOrder.indexOf(b.slug));
+    }
+    return { key, info, items, index };
+  }).filter(group => group.items.length > 0);
+
+  if (searching) {
+    groups.sort((a, b) => matches.indexOf(a.items[0]) - matches.indexOf(b.items[0]));
+  }
 
   function change(key: string, value?: string) {
     const next = new URLSearchParams(params);
@@ -49,18 +69,37 @@ export function ServicesPage() {
           <p role="status">{matches.length} matching {matches.length === 1 ? "service" : "services"}</p>
         </div>
         {!matches.length && <button className="button button-secondary" onClick={() => { setQuery(""); setParams({}); }}>Show all services</button>}
-        <div className="grid md:grid-cols-2 gap-5">
-          {matches.map(service => (
-            <article key={service.slug} className="card flex flex-col gap-4 p-6">
-              <p className="text-sm text-primary">{families[service.family].name}</p>
-              <h2 className="text-xl font-semibold">{service.title}</h2>
-              <p className="grow">{service.problem}</p>
-              <p className="font-medium">From {estimate(service).price}{!service.monthly && ` · ${service.turnaround}`}</p>
-              <div className="flex flex-wrap items-center gap-4">
-                <button className="button button-secondary" onClick={() => change("slug", service.slug)}>View service details</button>
-                <a className="text-primary font-semibold" href={projectEmail(service, [], query)}>Email me</a>
+        <div className="space-y-12">
+          {groups.map(({ key, info, items, index }) => (
+            <section key={key} aria-labelledby={key} className="space-y-5 border-t border-border pt-6">
+              <header className="space-y-2">
+                <div className="flex items-baseline gap-3">
+                  {!searching && (
+                    <span aria-hidden="true" className="font-mono text-primary">{String(index + 1).padStart(2, "0")}</span>
+                  )}
+                  <h2 id={key} className="text-xl md:text-2xl font-bold tracking-tight">{info.name}</h2>
+                  <span className="ml-auto shrink-0 text-sm text-neutral-foreground">
+                    {items.length} {items.length === 1 ? "service" : "services"}
+                  </span>
+                </div>
+                <p className="text-neutral-foreground">{info.description}</p>
+              </header>
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {items.map(service => (
+                  <article key={service.slug} className="card flex flex-col gap-3 p-5">
+                    <h3 className="text-lg font-semibold">{service.title}</h3>
+                    <p className="grow text-sm leading-relaxed">{service.problem}</p>
+                    <p className="text-sm font-medium">From {estimate(service).price}{!service.monthly && ` · ${service.turnaround}`}</p>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <button className="button button-secondary" aria-label={`View service details for ${service.title}`}
+                        onClick={() => change("slug", service.slug)}>View service details</button>
+                      <a className="text-primary font-semibold text-sm" aria-label={`Email me about ${service.title}`}
+                        href={projectEmail(service, [], query)}>Email me</a>
+                    </div>
+                  </article>
+                ))}
               </div>
-            </article>
+            </section>
           ))}
         </div>
         <a href={projectEmail(undefined, [], query)} className="button button-primary">Discuss a custom project</a>
