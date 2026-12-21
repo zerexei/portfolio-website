@@ -35,7 +35,7 @@ chart: |
       class Prom,Loki,Tempo,FastDisk,S3 storage;
 tradeoffs:
   - "**Vendor-Agnostic OpenTelemetry Pipeline:** Decoupling instrumentation via OpenTelemetry Collector avoids proprietary agent lock-in and allows swapping storage backends with zero code changes."
-  - "**Metadata Label Indexing (Loki) vs. Full-Text Indexing (Elasticsearch):** Indexing only stream labels rather than full raw text payloads slashes memory consumption and storage requirements by up to 80%."
+  - "**Metadata Label Indexing (Loki) vs. Full-Text Indexing (Elasticsearch):** Indexing only stream labels rather than full raw text payloads can reduce the size of the index."
   - "**Trace-to-Log Correlation:** Injecting trace and span IDs directly into structured JSON logs allows engineers to jump from a metric error spike to a specific trace span and down to exact log lines in one click."
   - "**Tiered Hot/Cold Storage Architecture:** Retaining hot telemetry on local SSDs for active incident response while offloading aging blocks to object storage provides predictable cloud cost scaling."
 ---
@@ -110,7 +110,7 @@ Traditional logging solutions (like Elasticsearch) build full-text inverted inde
 **Grafana Loki** inverts this model:
 - Only metadata labels (`service`, `environment`, `tenant_id`, `level`) are indexed.
 - Raw log contents are compressed into immutable chunk streams.
-- Queries stream and filter log streams via `LogQL`, delivering blazing fast log queries with an **80% smaller storage footprint** than Elasticsearch.
+- Queries stream and filter log streams via `LogQL` using indexed labels.
 
 ---
 
@@ -140,5 +140,5 @@ In Grafana, an on-call engineer inspecting an error rate spike on a dashboard ca
 
 To prevent infrastructure storage expenses from scaling linearly with system growth:
 - **Hot Tier (Last 7 Days)**: Fast query response times stored on high-performance local SSDs for active incident triage.
-- **Cold Tier (Up to 90 Days)**: Automated archiving into cost-effective object storage (AWS S3, Cloudflare R2), slashing long-term storage expenses by up to 90%.
+- **Cold Tier (Up to 90 Days)**: Automated archiving into cost-effective object storage (AWS S3, Cloudflare R2) for less frequently accessed data.
 - **Tail-Based Sampling**: Retains 100% of error traces and high-latency requests, while downsampling routine HTTP 200 health check traces to 1%.

@@ -1,8 +1,8 @@
 ---
 id: "ai-disaster-warning-copilot-orchestration"
 slug: "ai-disaster-warning-copilot-orchestration"
-title: "AI Emergency Operations Copilot That Cut Disaster Warning Times From Hours to Seconds"
-description: "How event-driven multi-agent orchestration, specialized sub-agents, and compiled GIS tooling cut emergency hazard bulletin generation from hours to sub-second dispatch."
+title: "Emergency Operations Copilot — A Hackathon Design Study"
+description: "A companion to the AD. Sentinel prototype exploring telemetry processing, spatial queries and operator review of draft warnings."
 icon: "ShieldAlert"
 chart: |
   flowchart TD
@@ -41,13 +41,13 @@ chart: |
       class PostGIS,HydroDB storage;
 ---
 
-During natural disasters (typhoons, flash floods, seismic events), municipal Emergency Operations Centers (EOCs) face extreme operational friction: **data fragmentation under severe time pressure**.
+This design study expands on my **AD. Sentinel hackathon prototype**. It explores a possible workflow for reviewing sensor data and drafting warnings. The architecture is illustrative and has not been validated here for emergency use.
 
-Sensor feeds, Doppler radar models, river gauges, civic distress calls, and field responder dispatches pour into command centers simultaneously. Human operators must manually cross-reference conflicting telemetry, verify inundation boundaries against civil maps, and draft official warnings—a process that routinely takes **hours** while floodwaters rise.
+The design challenge is to combine sensor readings, maps and reports while preserving the source of each observation.
 
-To eliminate this life-critical bottleneck, we engineered an **AI Emergency Operations Copilot** that reduces disaster warning synthesis from hours to seconds.
+A reviewer needs to see which data informed a draft and which assumptions still need checking.
 
-Achieving this required solving a fundamental distributed systems challenge: **orchestrating autonomous specialized agents reliably without non-deterministic hallucinations.**
+The following design separates retrieval, spatial calculations and drafting so that each step can be inspected independently.
 
 import { Mermaid } from "@/components/common/Mermaid";
 
@@ -61,11 +61,11 @@ import { Mermaid } from "@/components/common/Mermaid";
 
 Early architectural experiments attempted to pass all telemetry feeds into a single large-context LLM prompt: _"Read these 20 sensor streams and draft public evacuation warnings."_
 
-This approach failed in production:
+A single prompt introduces several risks.
 
 - **Context Saturation & Lost Invariants**: High-volume sensor arrays flood the context window, causing models to overlook critical threshold breaches in remote sub-districts.
 - **Hallucinated Coordinates**: Language models cannot calculate polygon intersections or geospatial distances reliably. They frequently assigned incorrect GPS perimeters to civic hazard zones.
-- **Sequential Latency**: Generating a massive, multi-faceted analytical report in a single conversational turn took 45 to 90 seconds—unacceptable during emergency triage.
+- **Latency**: Generating an entire report in one pass can delay review.
 
 ---
 
@@ -127,7 +127,7 @@ WHERE ST_Intersects(b.geom, :hazard_polygon);
 
 ```
 
-The compiled spatial engine returns the exact polygon coordinates and impacted civic assets, which the agent incorporates into the bulletin payload with 100% mathematical accuracy.
+The spatial query returns intersections for the supplied datasets. Results depend on their quality, resolution and freshness.
 
 ---
 
@@ -135,19 +135,17 @@ The compiled spatial engine returns the exact polygon coordinates and impacted c
 
 In life-and-death disaster dispatch, fully autonomous publication is irresponsible.
 
-The multi-agent pipeline completes 99% of the cognitive labor in under 5 seconds:
+In this design the pipeline prepares a draft for review.
 
 - Aggregates multi-source telemetry.
 - Validates geospatial perimeters against PostGIS.
 - Drafts Common Alerting Protocol (CAP) compliant public warning text.
 - Formulates multi-channel dissemination formats (SMS broadcasts, social media alerts, siren triggers).
 
-The verified draft is surfaced to the incident commander's dashboard with highlighted source citations, confidence scores, and affected population figures. The commander reviews the bulletin and authorizes city-wide broadcast with a single keystroke.
+The proposed dashboard shows a draft, its sources and estimated impact for human review. The prototype does not establish operational readiness or real-world delivery outcomes.
 
 ---
 
-## Quantitative Impact
+## What remains to be validated
 
-- **Bulletin Synthesis Time**: Cut from **2 hours 15 minutes** down to **sub-5 seconds**.
-- **Spatial Precision**: 100% deterministic polygon boundaries via PostGIS integration.
-- **Operational Clarity**: High-signal telemetry synthesis eliminates cognitive overload for disaster response teams.
+A meaningful evaluation would compare draft quality and review time against a baseline, check geographic results against reference data and document failures with missing or conflicting inputs.
