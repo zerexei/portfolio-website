@@ -17,7 +17,7 @@ export function ServiceDrawer({ service, onClose, query }: Props) {
       <button className="button button-secondary" onClick={onClose}>Close details</button>
       <h2 className="text-2xl font-bold">{service.title}</h2>
       <p>{service.problem}</p>
-      <p className="font-semibold text-primary">From {estimate(service).price} USD · {service.turnaround}</p>
+      <p className="font-semibold text-primary">From {estimate(service).price} USD{!service.monthly && ` · ${service.turnaround}`}</p>
       <h3 className="font-semibold">What’s included</h3>
       <p>{service.scope}</p>
       <h3 className="font-semibold">Requirements and limits</h3>

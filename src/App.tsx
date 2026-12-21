@@ -4,7 +4,7 @@ import { createBrowserRouter, RouterProvider, useLocation, Link } from "react-ro
 import { Layout } from "@/components/layout/Layout";
 import routes from "@/routes";
 
-const ScrollToTop = () => {
+const RouteEffects = () => {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
@@ -20,24 +20,14 @@ const ScrollToTop = () => {
   }, [pathname]);
 
   useEffect(() => {
-    if (hash) {
-      const elementId = hash.replace("#", "");
-      const element = document.getElementById(elementId);
-      if (element) {
-        element.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-      } else {
-        // Fallback for lazy loaded content: wait a tiny bit and try again
-        const timer = setTimeout(() => {
-          const retryElement = document.getElementById(elementId);
-          if (retryElement) {
-            retryElement.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-          }
-        }, 100);
-        return () => clearTimeout(timer);
-      }
-    } else {
+    if (!hash) {
       window.scrollTo(0, 0);
+      return;
     }
+    // Route modules have mounted by the time the location effect runs.
+    const target = document.getElementById(hash.slice(1));
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target?.scrollIntoView({ behavior: reduced ? "instant" : "smooth" });
   }, [pathname, hash]);
 
   return null;
@@ -46,7 +36,7 @@ const ScrollToTop = () => {
 const LayoutWrapper = () => {
   return (
     <>
-      <ScrollToTop />
+      <RouteEffects />
       <Layout />
     </>
   );

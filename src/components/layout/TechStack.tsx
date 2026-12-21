@@ -38,7 +38,7 @@ export const TechStack: React.FC = () => {
                   <div className="icon-box group-hover:bg-primary-tint group-hover:text-primary transition-all duration-300">
                     <Icon size={18} />
                   </div>
-                  <h3 className="font-bold tracking-tight text-lg min-w-[220px] group-hover:text-primary transition-colors duration-300">
+                  <h3 className="font-bold tracking-tight text-lg md:min-w-[220px] group-hover:text-primary transition-colors duration-300">
                     {cat.name}
                   </h3>
                 </div>

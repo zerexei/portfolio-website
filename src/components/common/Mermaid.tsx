@@ -1,42 +1,11 @@
-import React, { useEffect, useRef } from 'react';
-import mermaid from 'mermaid';
+import { lazy, Suspense } from "react";
 
-mermaid.initialize({
-  startOnLoad: true,
-  theme: 'dark',
-  securityLevel: 'strict',
-  themeVariables: {
-    background: '#0f172a', // slate-900 / card
-    primaryColor: '#1e293b', // slate-800
-    primaryTextColor: '#f8fafc', // slate-50
-    lineColor: '#1976d2', // primary brand blue
-    actorBorder: '#334155', // slate-700
-    nodeBorder: '#334155',
-    signalColor: '#1976d2',
-    signalLineColor: '#1976d2',
-  }
-});
+const Diagram = lazy(() => import("./Diagram"));
 
-interface MermaidProps {
-  chart: string;
-}
-
-export const Mermaid: React.FC<MermaidProps> = ({ chart }) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (containerRef.current) {
-      containerRef.current.removeAttribute('data-processed');
-      mermaid.contentLoaded();
-    }
-  }, [chart]);
-
+export function Mermaid({ chart }: { chart: string }) {
   return (
-    <div 
-      className="mermaid bg-card p-6 rounded-xl border border-border overflow-x-auto flex justify-center w-full" 
-      ref={containerRef}
-    >
-      {chart}
-    </div>
+    <Suspense fallback={<p role="status">Loading diagram…</p>}>
+      <Diagram key={chart} chart={chart} />
+    </Suspense>
   );
-};
+}

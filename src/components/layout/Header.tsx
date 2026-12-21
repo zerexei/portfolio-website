@@ -69,7 +69,7 @@ export const Header: React.FC = () => {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-7">
+        <nav className="hidden lg:flex items-center gap-7">
           {navLinks.map((link) => {
             const isActive =
               location.pathname === link.path ||
@@ -129,7 +129,7 @@ export const Header: React.FC = () => {
         </nav>
 
         {/* Mobile Toggle & Theme Toggle */}
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <button
             onClick={toggleTheme}
             className="p-2 text-(--neutral-foreground) hover:text-foreground transition-colors rounded-lg hover:bg-neutral cursor-pointer"
@@ -149,7 +149,7 @@ export const Header: React.FC = () => {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-card border-b border-border p-6">
+        <div className="lg:hidden absolute top-full left-0 right-0 bg-card border-b border-border p-6">
           <nav id="mobile-menu" className="flex flex-col gap-5 max-h-[70dvh] overflow-y-auto">
             <a href={calendlyUrl} className="button button-primary">Schedule a call</a>
             <a href={`mailto:${resumeData.email}`}>{resumeData.email}</a>

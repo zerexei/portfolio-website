@@ -52,7 +52,7 @@ export function Estimator() {
           ))}
         </fieldset>
       )}
-      <output aria-live="polite" className="block text-xl font-bold text-primary">From {price} USD · {service.turnaround}</output>
+      <output aria-live="polite" className="block text-xl font-bold text-primary">From {price} USD{!service.monthly && ` · ${service.turnaround}`}</output>
       <p className="text-sm">I’ll confirm pricing and timing after reviewing the scope. Implementation includes checks for the agreed workflow. Hosting and third-party fees are separate.</p>
       <div className="flex flex-wrap gap-3">
         <a className="button button-primary" href={projectEmail(service, selected)}>Email my project brief</a>

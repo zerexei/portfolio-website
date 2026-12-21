@@ -27,7 +27,7 @@
     display: inline-flex;
     align-items: center;
     padding: 0.125rem 0.5rem;
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-family: var(--font-mono);
     font-weight: 700;
     text-transform: uppercase;
@@ -48,4 +48,10 @@ html.light { --neutral-foreground: var(--slate-600); }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Mermaid injects its own SVG theme independently of the page theme. */
+.mermaid .edgeLabel p {
+  background-color: var(--card) !important;
+  color: var(--foreground) !important;
 }
