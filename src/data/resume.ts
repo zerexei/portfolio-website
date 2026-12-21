@@ -19,7 +19,7 @@ export interface ResumeData {
   website: string;
   medium?: string;
   upwork?: string;
-  calendly?: string;
+  calendly: string;
   skills: {
     languages: string[];
     databases: string[];
@@ -38,7 +38,7 @@ export const resumeData: ResumeData = {
   name: "Angelo Dave F. Arcillas",
   title: "Software Engineer | Full-Stack, Backend & Systems",
   summary:
-    "Product-minded Software Engineer with 4+ years of experience building scalable SaaS platforms using Laravel, FastAPI, PostgreSQL, Redis, and AWS/Azure. Specializing in real-time and event-driven architectures, resilient APIs, and distributed backend workflows. Collaborative technical leader skilled at mentoring engineers, unblocking cross-functional goals, and translating business challenges into innovative, resilient solutions.",
+    "Software engineer with 4+ years of professional and independent experience building SaaS products, web applications and production infrastructure. I specialize in real-time systems, API integrations and database performance.",
   location: "Zamboanga City, Philippines (Open to Remote / Relocation)",
   email: "angeloarcillas64@gmail.com",
   phone: "+63 936-2547-611",
@@ -92,12 +92,12 @@ export const resumeData: ResumeData = {
   },
   experience: [
     {
-      company: "Independent Software Engineer",
+      company: "Independent projects",
       role: "Independent Software Engineer",
       location: "Remote",
       period: "Jan 2026 - Present",
       achievements: [
-        "Developing a fault-tolerant distributed job engine using the Transactional Outbox Pattern (PostgreSQL + Redis Streams), implementing worker heartbeat leases, DLQ routing, and idempotency keys to guarantee at-least-once task execution across worker crashes and network failures.",
+        "Developing a fault-tolerant distributed job engine using the Transactional Outbox Pattern (PostgreSQL + Redis Streams), implementing worker heartbeat leases, DLQ routing, and idempotency keys to recover interrupted tasks.",
         "Designing a high-throughput log ingestion and telemetry platform, aggregating structured service logs to generate operational insights, calculate SLA metrics, and track error trends.",
         "Prototyping RAG retrieval pipelines in Python, implementing chunking strategies, high-dimensional vector embeddings, and hybrid semantic search to improve query retrieval performance and context accuracy.",
         "Developed a fault-tolerant Python HTTP client package implementing circuit breaker patterns, exponential backoff retries, and failure isolation to prevent cascading outages across third-party service boundaries.",
@@ -118,11 +118,12 @@ export const resumeData: ResumeData = {
       period: "Jun 2022 - Dec 2025",
       achievements: [
         "Led the design and development of an AI customer engagement SaaS platform, building a real-time messaging system via WebSockets supporting 10K+ concurrent connections and 50K+ daily events across 8+ CRM and social channel integrations.",
+        "Reduced database query latency by approximately 40% through indexing and query optimization.",
         "Built an async processing system with retries and idempotency to ensure reliable message delivery and data consistency across third-party integrations.",
-        "Eliminated race conditions and duplicate bookings in high-concurrency booking workflows using transactional locking and concurrency-safe validation to ensure accurate scheduling data.",
+        "Addressed race conditions and duplicate bookings in high-concurrency booking workflows using transactional locking and concurrency-safe validation to ensure accurate scheduling data.",
         "Designed a live-agent routing system using asynchronous queues, enabling real-time customer support workflows with seamless agent transfers and multi-agent communication.",
         "Architected a multi-tenant SaaS platform using usage and feature-based billing models and Role-Based Access Control (RBAC) to support subscription-based customer access and permissions.",
-        "Managed AWS infrastructure (EC2, RDS, S3, IAM) and automated CI/CD pipelines, ensuring high availability and zero-downtime production deployments.",
+        "Managed AWS infrastructure (EC2, RDS, S3, IAM) and automated CI/CD pipelines, supporting repeatable production deployments.",
         "Provided technical leadership for a small team and drove cross-department alignment, mentoring junior engineers through strict code reviews and unified standards that optimize development and product quality.",
       ],
       technologies: ["PHP", "Laravel", "Vue.js", "MySQL", "WebSockets", "AWS"],

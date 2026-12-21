@@ -38,3 +38,14 @@
     border: 1px solid var(--border);
   }
 }
+
+html { scroll-padding-top: 6rem; }
+html.light { --neutral-foreground: var(--slate-600); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

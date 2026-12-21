@@ -5,18 +5,18 @@ import { Github, Linkedin, Mail, Calendar, FileText } from 'lucide-react';
 import routes from '@/routes';
 
 export const Footer: React.FC = () => {
-  const calendlyUrl = resumeData.calendly || "https://calendly.com/angeloarcillas64";
+  const calendlyUrl = resumeData.calendly;
 
   return (
     <footer className="w-full bg-card py-12 md:py-16">
       <div className="max-w-5xl mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
           <div className="space-y-3">
-            <h3 className="text-lg font-bold tracking-tighter">
+            <p className="text-lg font-bold tracking-tighter">
               AD<span className="text-primary">.</span>
-            </h3>
+            </p>
             <p className="text-[var(--neutral-foreground)] text-sm max-w-sm">
-              Engineered for reliability. Designed for scale. Built to evolve.
+              Angelo Arcillas · Independent software engineer in the Philippines
             </p>
             <div className="pt-1">
               <Link
@@ -36,7 +36,7 @@ export const Footer: React.FC = () => {
                 rel="noopener noreferrer"
                 className="text-[var(--neutral-foreground)] hover:text-foreground transition-colors flex items-center gap-1 text-xs font-mono"
               >
-                <Calendar size={18} /> Schedule Call
+                <Calendar size={18} /> Schedule a call
               </a>
               {resumeData.upwork && (
                 <a href={resumeData.upwork} target="_blank" rel="noopener noreferrer" className="text-[var(--neutral-foreground)] hover:text-foreground transition-colors" aria-label="Upwork">
@@ -56,7 +56,7 @@ export const Footer: React.FC = () => {
               </a>
             </div>
             <p className="text-[var(--neutral-foreground)] text-xs font-mono">
-              © 2023 Angelo Dave Arcillas.
+              © {new Date().getFullYear()} {resumeData.name}
             </p>
           </div>
         </div>

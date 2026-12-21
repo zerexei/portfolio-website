@@ -18,6 +18,7 @@ export const Header: React.FC = () => {
   });
 
   const location = useLocation();
+  useEffect(() => setIsMobileMenuOpen(false), [location]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -44,14 +45,14 @@ export const Header: React.FC = () => {
   };
 
   const navLinks = [
-    { name: "Portfolio", path: "/#case-studies" },
+    { name: "Work", path: "/#case-studies" },
     { name: "Services", path: routes.services.path },
     { name: routes.systemDesign.title, path: routes.systemDesign.path },
     { name: routes.articles.title, path: routes.articles.path },
     { name: routes.resume.title, path: routes.resume.path },
   ];
 
-  const calendlyUrl = resumeData.calendly || "https://calendly.com/angeloarcillas64";
+  const calendlyUrl = resumeData.calendly;
 
   return (
     <header
@@ -79,6 +80,7 @@ export const Header: React.FC = () => {
               <Link
                 key={link.path}
                 to={link.path}
+                aria-current={isActive ? "page" : undefined}
                 className={cn(
                   "text-sm font-medium transition-colors hover:text-foreground",
                   isActive ? "text-primary" : "text-(--neutral-foreground)",
@@ -105,7 +107,7 @@ export const Header: React.FC = () => {
               rel="noopener noreferrer"
               className="button button-primary button-sm"
             >
-              Book a Call
+              Schedule a call
             </a>
             <a
               href={resumeData.github}
@@ -138,7 +140,7 @@ export const Header: React.FC = () => {
           <button
             className="button button-ghost button-icon"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle menu"
+            aria-label="Toggle menu" aria-expanded={isMobileMenuOpen} aria-controls={isMobileMenuOpen ? "mobile-menu" : undefined}
           >
             {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -148,7 +150,9 @@ export const Header: React.FC = () => {
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <div className="md:hidden absolute top-full left-0 right-0 bg-card border-b border-border p-6">
-          <nav className="flex flex-col gap-6">
+          <nav id="mobile-menu" className="flex flex-col gap-5 max-h-[70dvh] overflow-y-auto">
+            <a href={calendlyUrl} className="button button-primary">Schedule a call</a>
+            <a href={`mailto:${resumeData.email}`}>{resumeData.email}</a>
             {navLinks.map((link) => {
               const isActive =
                 location.pathname === link.path ||
@@ -159,6 +163,7 @@ export const Header: React.FC = () => {
                 <Link
                   key={link.path}
                   to={link.path}
+                  aria-current={isActive ? "page" : undefined}
                   className={cn(
                     "text-lg font-medium",
                     isActive ? "text-primary" : "text-(--neutral-foreground)",

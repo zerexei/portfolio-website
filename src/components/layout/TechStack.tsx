@@ -14,11 +14,10 @@ export const TechStack: React.FC = () => {
     <div className="space-y-8">
       <div className="space-y-2 max-w-2xl">
         <h2 className="text-3xl font-bold tracking-tight">
-          Technical Arsenal
+          Technical skills
         </h2>
         <p className="text-[var(--neutral-foreground)] text-base">
-          Core technologies and principles I leverage to build dependable SaaS
-          architectures.
+          Tools and practices I use to build and operate web applications.
         </p>
       </div>
 

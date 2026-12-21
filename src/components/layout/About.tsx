@@ -10,11 +10,6 @@ export const About: React.FC = () => {
         <h2 className="text-3xl font-bold tracking-tight flex items-center gap-2">
           <Briefcase className="text-primary" size={24} /> Experience
         </h2>
-        <p className="text-[var(--neutral-foreground)] text-lg">
-          I build and scale reliable SaaS platforms, specializing in real-time
-          and event-driven architectures, resilient API integrations, and scalable
-          backend solutions that deliver business impact.
-        </p>
       </div>
 
       <div className="space-y-0">
@@ -65,14 +60,7 @@ export const About: React.FC = () => {
                   {exp.achievements.map((achievement, i) => (
                     <li key={i} className="flex gap-3 text-sm">
                       <span className="mt-2 w-1.5 h-1.5 rounded-full bg-border shrink-0 group-hover:bg-primary/40 transition-colors" />
-                      <span
-                        dangerouslySetInnerHTML={{
-                          __html: achievement.replace(
-                            /\*\*(.*?)\*\*/g,
-                            '<strong class="text-foreground">$1</strong>',
-                          ),
-                        }}
-                      />
+                      <span>{achievement.split("**").map((text, j) => j % 2 ? <strong key={j}>{text}</strong> : text)}</span>
                     </li>
                   ))}
                 </ul>

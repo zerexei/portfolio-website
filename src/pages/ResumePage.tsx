@@ -4,11 +4,8 @@ import { About } from "../components/layout/About";
 import { TechStack } from "../components/layout/TechStack";
 import { resumeData } from "../data/resume";
 import { Download, Mail, Github, Linkedin, MapPin } from "lucide-react";
-import { Button } from "../components/common/Button";
 
 export const ResumePage: React.FC = () => {
-  const resumePdfUrl =
-    "https://docs.google.com/document/d/1ntE36TFH7bNb9cD55czwiqYrgiu4jTjfyip4PqRO4qA";
 
   return (
     <div className="flex flex-col">
@@ -25,13 +22,9 @@ export const ResumePage: React.FC = () => {
               </h1>
             </div>
 
-            <Button
-              variant="primary"
-              onClick={() => window.open(resumePdfUrl, "_blank")}
-              className="shrink-0"
-            >
-              <Download size={16} className="mr-2" /> Download PDF Resume
-            </Button>
+            <a href="/angelo-arcillas-resume.pdf" download className="button button-primary print:hidden">
+              <Download size={16} /> Download PDF resume
+            </a>
           </div>
 
           <div className="flex flex-wrap items-center gap-6 text-xs text-[var(--neutral-foreground)] font-mono py-3 border-y border-border">
