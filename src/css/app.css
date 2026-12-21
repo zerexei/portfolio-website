@@ -72,9 +72,10 @@ html.light { --neutral-foreground: var(--slate-600); }
   }
   #resume h1 { font-size: 20pt; letter-spacing: normal; }
   #resume header > div { margin-block: 4pt; }
-  #resume header > div :is(p, a) { font-size: 8.75pt; }
-  #resume header > p:first-of-type, #resume h3 { font-size: 11pt; margin-bottom: 3pt; }
-  #resume h2 {
+  #resume header > div :is(p, a, span) { font-size: 8.75pt; }
+  #resume header > p:first-of-type, #resume h4 { font-size: 11pt; margin-bottom: 3pt; }
+  #resume h2, #resume :is(#experience, #independent) h3 {
+    text-transform: uppercase;
     margin: 7pt 0 3pt;
     font-size: 11pt;
     color: #075985;

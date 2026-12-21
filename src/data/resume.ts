@@ -1,15 +1,23 @@
 export interface Experience {
   heading: string;
   role?: string;
-  details: string;
+  company?: string;
+  location?: string;
+  period: string;
+  technologies: string[];
+  portfolioHighlight: string;
   achievements: string[];
 }
 
 const experience: Experience[] = [
   {
     heading: "PROFESSIONAL EXPERIENCE",
-    role: "Mid–Senior Web Developer | PurpleBug Inc.",
-    details: "Makati City, Philippines - Remote | Jun 2022 - Dec 2025 | PHP / Laravel / Vue.js / MySQL / WebSockets / AWS",
+    role: "Mid–Senior Web Developer",
+    company: "PurpleBug Inc.",
+    location: "Makati City, Philippines - Remote",
+    period: "Jun 2022 - Dec 2025",
+    technologies: ["PHP", "Laravel", "Vue.js", "MySQL", "WebSockets", "AWS"],
+    portfolioHighlight: "Reduced database query latency by approximately 40% through indexing and query optimization.",
     achievements: [
       "Led the design and development of an AI-powered customer engagement SaaS platform, building a real-time messaging system via WebSockets supporting 10K+ concurrent connections, 50K+ daily events, and 8+ CRM and social channel integrations.",
       "Designed a live-agent support routing workflow using asynchronous queues, enabling real-time customer handoffs, seamless agent transfers, and multi-agent collaboration without message loss.",
@@ -22,7 +30,9 @@ const experience: Experience[] = [
   },
   {
     heading: "INDEPENDENT ENGINEERING",
-    details: "Jan 2026 - Present | Python / FastAPI / React.js / PostgreSQL / Redis / Docker",
+    period: "Jan 2026 - Present",
+    technologies: ["Python", "FastAPI", "React.js", "PostgreSQL", "Redis", "Docker"],
+    portfolioHighlight: "Built a Python HTTP client with retries and circuit breakers to isolate third-party failures.",
     achievements: [
       "Engineered a fault-tolerant asynchronous job execution engine using the transactional outbox pattern (PostgreSQL + Redis Streams), worker heartbeat leases, dead-letter queue (DLQ) routing, and idempotency keys to ensure durable task delivery and recovery from worker crashes.",
       "Designed a high-throughput log ingestion and telemetry platform, aggregating structured service logs to generate operational insights, calculate SLA metrics, and track error trends.",
@@ -49,40 +59,56 @@ export const resumeData = {
   skills: [
     {
       label: "Languages",
-      skills: "PHP (Laravel), Python (FastAPI), TypeScript, JavaScript, Vue.js, React.js, Inertia.js, HTML5, CSS3",
+      skills: [
+        "PHP (Laravel)",
+        "Python (FastAPI)",
+        "TypeScript",
+        "JavaScript",
+        "Vue.js",
+        "React.js",
+        "Inertia.js",
+        "HTML5",
+        "CSS3",
+      ],
     },
     {
       label: "Databases",
-      skills: "PostgreSQL (pgvector), MySQL, Redis (Streams, Caching, Pub/Sub), MongoDB, Supabase",
+      skills: [
+        "PostgreSQL (pgvector)",
+        "MySQL",
+        "Redis (Streams, Caching, Pub/Sub)",
+        "MongoDB",
+        "Supabase",
+      ],
     },
     {
       label: "Cloud & DevOps",
-      skills: "AWS (EC2, RDS, S3, IAM), Docker, Linux, CI/CD, Shell Scripting",
+      skills: [
+        "AWS (EC2, RDS, S3, IAM)",
+        "Docker",
+        "Linux",
+        "CI/CD",
+        "Shell Scripting",
+      ],
     },
     {
       label: "Engineering",
-      skills: "System Design, Data Modeling, REST APIs, WebSockets, Async Queues & Workers, Authentication & Authorization, Unit / Integration / E2E Testing, Structured Logging & Tracing (OTel/LGTM), RAG & Vector Search",
+      skills: [
+        "System Design",
+        "Data Modeling",
+        "REST APIs",
+        "WebSockets",
+        "Async Queues & Workers",
+        "Authentication & Authorization",
+        "Unit / Integration / E2E Testing",
+        "Structured Logging & Tracing (OTel/LGTM)",
+        "RAG & Vector Search",
+      ],
     },
-  ],
+  ] as const,
   experience,
   education: {
     degree: "Bachelor of Science in Computer Science",
     school: "Western Mindanao State University, Philippines",
   },
 };
-
-// Portfolio-only context, kept separate from the supplied résumé.
-export const additionalExperience = [
-  {
-    title: "Database performance at PurpleBug",
-    detail: "Reduced database query latency by approximately 40% through indexing and query optimization.",
-  },
-  {
-    title: "Independent Software Engineer · Remote",
-    detail: "Built a Python HTTP client with retries and circuit breakers to isolate third-party failures.",
-  },
-  {
-    title: "Additional skills",
-    detail: "JavaScript (ES6+), Azure (AKS, Container Apps, Functions), Azure Cosmos DB, Kubernetes, System Reliability, Git Workflows, Code Reviews, Technical Leadership",
-  },
-];
