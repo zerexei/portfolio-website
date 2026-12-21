@@ -8,53 +8,20 @@ export const TechStack: React.FC = () => {
     { name: "Databases", icon: Database, skills: resumeData.skills.databases },
     { name: "Cloud & DevOps", icon: Cloud, skills: resumeData.skills.cloudDevops },
     { name: "Engineering", icon: Target, skills: resumeData.skills.engineering },
-];
+  ];
 
   return (
-    <div className="space-y-8">
-      <div className="space-y-2 max-w-2xl">
-        <h2 className="text-3xl font-bold tracking-tight">
-          Technical skills
-        </h2>
-        <p className="text-[var(--neutral-foreground)] text-base">
-          Tools and practices I use to build and operate web applications.
-        </p>
-      </div>
-
-      <div className="relative">
-        {/* System Bus Line */}
-        <div className="absolute left-[46px] top-6 bottom-6 w-0.5 bg-border/50" />
-
-        <div className="space-y-3">
-          {categories.map((cat) => {
-            const Icon = cat.icon;
-            return (
-              <div
-                key={cat.name}
-                className="group relative flex flex-col md:flex-row md:items-center gap-6 p-6 rounded-xl border border-transparent hover:border-border hover:bg-card transition-all duration-300"
-              >
-                {/* Category Header */}
-                <div className="flex items-center gap-4 shrink-0">
-                  <div className="icon-box group-hover:bg-primary-tint group-hover:text-primary transition-all duration-300">
-                    <Icon size={18} />
-                  </div>
-                  <h3 className="font-bold tracking-tight text-lg md:min-w-[220px] group-hover:text-primary transition-colors duration-300">
-                    {cat.name}
-                  </h3>
-                </div>
-
-                {/* Inline Badges */}
-                <div className="flex flex-wrap gap-2 md:pl-6 flex-1">
-                  {cat.skills.map((skill) => (
-                    <span key={skill} className="tag">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </div>
+    <div className="space-y-6">
+      <h2 className="text-3xl font-bold tracking-tight">Technical skills</h2>
+      <div className="grid md:grid-cols-2 gap-6">
+        {categories.map(({ name, icon: Icon, skills }) => (
+          <div key={name} className="space-y-2">
+            <h3 className="flex items-center gap-2 text-lg font-semibold">
+              <Icon size={18} className="text-primary" /> {name}
+            </h3>
+            <p className="text-sm leading-relaxed">{skills.join(" · ")}</p>
+          </div>
+        ))}
       </div>
     </div>
   );

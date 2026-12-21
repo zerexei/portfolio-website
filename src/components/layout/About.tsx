@@ -5,7 +5,7 @@ import { Briefcase } from "lucide-react";
 
 export const About: React.FC = () => {
   return (
-    <div className="space-y-16 animate-slide-up">
+    <div className="space-y-8 animate-slide-up">
       <div className="space-y-4 max-w-2xl">
         <h2 className="text-3xl font-bold tracking-tight flex items-center gap-2">
           <Briefcase className="text-primary" size={24} /> Experience
@@ -26,7 +26,7 @@ export const About: React.FC = () => {
             </div>
 
             {/* Timeline Line & Dot Column */}
-            <div className="relative flex flex-col items-center">
+            <div className="relative hidden md:flex flex-col items-center">
               {/* Dot */}
               <div className="w-3 h-3 rounded-full border-2 border-border bg-card z-10 mt-1.5 group-hover:border-primary group-hover:bg-primary transition-all duration-300" />
               {/* Vertical Line */}
@@ -36,7 +36,7 @@ export const About: React.FC = () => {
             </div>
 
             {/* Content Column */}
-            <div className="pb-16 pt-0.5 space-y-6">
+            <div className="pb-8 pt-0.5 space-y-4">
               <div className="space-y-2">
                 <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-2">
                   <h3 className="text-xl font-bold tracking-tight group-hover:text-primary transition-colors">
@@ -46,7 +46,7 @@ export const About: React.FC = () => {
                     {exp.period}
                   </span>
                 </div>
-                <div className="flex items-center gap-2 text-[var(--neutral-foreground)] text-sm">
+                <div className="flex flex-wrap items-center gap-2 text-[var(--neutral-foreground)] text-sm">
                   <span className="font-semibold text-foreground">
                     {exp.company}
                   </span>
@@ -75,14 +75,14 @@ export const About: React.FC = () => {
           </div>
         ))}
       </div>
-      <div className="space-y-12">
-        <h3 className="text-2xl font-bold tracking-tight flex items-center gap-2">
+      <div className="space-y-4">
+        <h2 className="text-3xl font-bold tracking-tight flex items-center gap-2">
           Education
-        </h3>
+        </h2>
         <div className="border-l-2 border-border ml-1.5 pl-8 space-y-2">
-          <h4 className="text-lg font-bold">
+          <h3 className="text-lg font-bold">
             {resumeData.education.degree}
-          </h4>
+          </h3>
           <p className="text-[var(--neutral-foreground)] font-medium">
             {resumeData.education.school} • {resumeData.education.location}
           </p>
