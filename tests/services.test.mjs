@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { SERVICES } from "../src/data/services.ts";
-import { estimate, extras } from "../src/utils/estimate.ts";
+import { estimate, extras, serviceDetailsUrl } from "../src/utils/estimate.ts";
 import { matchServices } from "../src/utils/matchServices.ts";
 
 test("service links remain unique and optional work only applies to compatible scopes", () => {
@@ -23,4 +23,13 @@ test("specific symptoms and short keywords find relevant services", () => {
     ["website is slow", "speed-page-load-fix"],
   ]) assert.equal(matchServices(SERVICES, query)[0]?.slug, expected, query);
   assert.deepEqual(matchServices(SERVICES, "zzzz"), []);
+});
+
+test("service links preserve the estimate and exclude duplicate or incompatible extras", () => {
+  const service = SERVICES.find(s => s.slug === "feature-development");
+  const url = new URL(serviceDetailsUrl(service, [extras[0].name, extras[0].name, extras[2].name]), "https://example.com");
+  assert.equal(url.searchParams.get("slug"), service.slug);
+  const selected = url.searchParams.getAll("extra");
+  assert.deepEqual(selected, [extras[0].name]);
+  assert.equal(estimate(service, selected).price, "$1,800");
 });

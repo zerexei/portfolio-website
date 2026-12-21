@@ -36,6 +36,7 @@ export function ServicesPage() {
 
   function change(key: string, value?: string) {
     const next = new URLSearchParams(params);
+    if (key === "slug") next.delete("extra");
     if (value) next.set(key, value);
     else next.delete(key);
     setParams(next, { replace: true, preventScrollReset: true });
@@ -104,7 +105,7 @@ export function ServicesPage() {
         </div>
         <a href={projectEmail(undefined, [], query)} className="button button-primary">Discuss a custom project</a>
       </div>
-      {active && <ServiceDrawer service={active} onClose={() => change("slug")} query={query} />}
+      {active && <ServiceDrawer service={active} selected={params.getAll("extra")} onClose={() => change("slug")} query={query} />}
     </Section>
   );
 }

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { families, SERVICES } from "../../data/services";
-import { estimate } from "../../utils/estimate";
+import { estimate, serviceDetailsUrl } from "../../utils/estimate";
 import { projectEmail } from "../../utils/brief";
 
 export function Services() {
@@ -56,7 +56,7 @@ export function Estimator() {
       <p className="text-sm">I’ll confirm pricing and timing after reviewing the scope. Implementation includes checks for the agreed workflow. Hosting and third-party fees are separate.</p>
       <div className="flex flex-wrap gap-3">
         <a className="button button-primary" href={projectEmail(service, selected)}>Email my project brief</a>
-        <Link className="button button-secondary" to={`/services?slug=${slug}`}>View service details</Link>
+        <Link className="button button-secondary" to={serviceDetailsUrl(service, selected)}>View service details</Link>
       </div>
     </div>
   );

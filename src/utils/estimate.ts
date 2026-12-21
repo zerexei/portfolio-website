@@ -13,3 +13,9 @@ export function estimate(service: ServiceItem, selected: string[] = []) {
   const price = "$" + total.toLocaleString("en-US") + (service.monthly ? "/month" : "");
   return { available, price, chosen };
 }
+
+export function serviceDetailsUrl(service: ServiceItem, selected: string[]) {
+  const params = new URLSearchParams({ slug: service.slug });
+  for (const extra of estimate(service, selected).chosen) params.append("extra", extra.name);
+  return `/services?${params}`;
+}
