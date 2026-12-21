@@ -7,6 +7,14 @@ import { estimate } from "../utils/estimate";
 import { matchServices } from "../utils/matchServices";
 import { useState } from "react";
 
+const filters = [
+  ["", "All"],
+  ["build", "Development"],
+  ["connect", "Integrations"],
+  ["fix", "Fixes"],
+  ["support", "Support"],
+];
+
 const displayOrder = [
   "mvp-build", "feature-development", "internal-tools-dashboards-automation", "business-website", "landing-page-build",
   "api-webhook-integration", "subscription-billing-setup", "data-cleanup-structure-import-export", "tool-platform-migration", "ai-search-workflows",
@@ -17,7 +25,7 @@ const displayOrder = [
 export function ServicesPage() {
   const [params, setParams] = useSearchParams();
   const [query, setQuery] = useState(params.get("q") ?? "");
-  const family = params.get("family");
+  const family = filters.find(([key]) => key === params.get("family"))?.[0] ?? "";
   const active = SERVICES.find(s => s.slug === params.get("slug"));
   const matches = matchServices(SERVICES.filter(s => !family || s.family === family), query);
 
@@ -51,23 +59,31 @@ export function ServicesPage() {
           <p className="text-sm">Starting prices are in USD. I’ll confirm cost and timing after reviewing your requirements.</p>
         </header>
         <div className="space-y-4">
-          <label className="block lg:hidden">Service category
-            <select className="form-select mt-2 w-full" value={family ?? ""} onChange={e => change("family", e.target.value)}>
-              <option value="">All services</option>
-              {Object.entries(families).map(([key, f]) => <option key={key} value={key}>{f.name}</option>)}
+          <label className="block lg:hidden font-semibold">Service category
+            <select className="form-select mt-2 w-full" value={family} onChange={e => change("family", e.target.value)}>
+              {filters.map(([key, label]) => <option key={key} value={key}>{key ? label : "All services"}</option>)}
             </select>
           </label>
-          <div role="group" aria-label="Service category" className="hidden lg:flex flex-wrap gap-2">
-            {[["", "All services"], ...Object.entries(families).map(([key, f]) => [key, f.name])].map(([key, label]) => (
-              <button key={key} aria-pressed={(family ?? "") === key} onClick={() => change("family", key)}
-                className={`button ${(family ?? "") === key ? "button-primary" : "button-secondary"}`}>{label}</button>
-            ))}
+          <div className="hidden lg:block">
+            <div role="group" aria-label="Service category" className="segmented-switcher">
+              {filters.map(([key, label]) => (
+                <button key={key} aria-pressed={family === key} onClick={() => change("family", key)}
+                  className={`segmented-tab min-h-9 text-sm ${family === key ? "active" : ""}`}>{label}</button>
+              ))}
+            </div>
           </div>
           <label htmlFor="finder" className="block font-semibold">What would you like to build or improve?</label>
           <input id="finder" type="search" className="form-input w-full text-base" value={query} maxLength={300}
             onChange={e => setQuery(e.target.value)} placeholder="Try “client portal” or “AI”" />
           <p className="text-sm">Search runs in your browser. You can review the details before sending an email.</p>
-          <p role="status">{matches.length} matching {matches.length === 1 ? "service" : "services"}</p>
+          {searching && (
+            <div className="flex items-center gap-4">
+              <p role="status">{matches.length} matching {matches.length === 1 ? "service" : "services"}</p>
+              <button className="text-sm font-semibold text-primary" onClick={() => { setQuery(""); change("q"); }}>
+                Clear search
+              </button>
+            </div>
+          )}
         </div>
         {!matches.length && <button className="button button-secondary" onClick={() => { setQuery(""); setParams({}); }}>Show all services</button>}
         <div className="space-y-12">
@@ -79,9 +95,6 @@ export function ServicesPage() {
                     <span aria-hidden="true" className="font-mono text-primary">{String(index + 1).padStart(2, "0")}</span>
                   )}
                   <h2 id={key} className="text-xl md:text-2xl font-bold tracking-tight">{info.name}</h2>
-                  <span className="ml-auto shrink-0 text-sm text-neutral-foreground">
-                    {items.length} {items.length === 1 ? "service" : "services"}
-                  </span>
                 </div>
                 <p className="text-neutral-foreground">{info.description}</p>
               </header>
