@@ -64,13 +64,11 @@ export function ServicesPage() {
               {filters.map(([key, label]) => <option key={key} value={key}>{key ? label : "All services"}</option>)}
             </select>
           </label>
-          <div className="hidden lg:block">
-            <div role="group" aria-label="Service category" className="segmented-switcher">
-              {filters.map(([key, label]) => (
-                <button key={key} aria-pressed={family === key} onClick={() => change("family", key)}
-                  className={`segmented-tab min-h-9 text-sm ${family === key ? "active" : ""}`}>{label}</button>
-              ))}
-            </div>
+          <div role="group" aria-label="Service category" className="hidden lg:flex flex-wrap gap-2">
+            {filters.map(([key, label]) => (
+              <button key={key} aria-pressed={family === key} onClick={() => change("family", key)}
+                className={`button ${family === key ? "button-primary" : "button-secondary"}`}>{label}</button>
+            ))}
           </div>
           <label htmlFor="finder" className="block font-semibold">What would you like to build or improve?</label>
           <input id="finder" type="search" className="form-input w-full text-base" value={query} maxLength={300}
