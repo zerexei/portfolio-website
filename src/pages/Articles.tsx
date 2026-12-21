@@ -1,16 +1,40 @@
 import React from "react";
 import { Section } from "../components/common/Section";
-import { articles } from "@/content";
+import { TopicBadges } from "../components/common/TopicBadges";
+import { articles, topics } from "@/content";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowRight, Clock } from "lucide-react";
 import routes from "@/routes";
 
+const filters = [
+  { label: "All", value: "", count: articles.length },
+  ...topics.map(topic => ({
+    label: topic,
+    value: topic,
+    count: articles.filter(article => article.category === topic).length,
+  })).filter(filter => filter.count > 0),
+];
+
+const previousCategories = new Map([
+  ["Backend Engineering", "Backend"],
+  ["Frontend Engineering", "Frontend"],
+  ["Career & Leadership", "Career"],
+  ["DevOps & Cloud", "DevOps"],
+]);
+
 export const Articles: React.FC = () => {
   const [params, setParams] = useSearchParams();
-  const topics = [...new Set(articles.map(article => article.category))].sort();
   const category = params.get("category") ?? "";
-  const selected = topics.includes(category) ? category : "";
+  const value = previousCategories.get(category) ?? category;
+  const selected = filters.some(filter => filter.value === value) ? value : "";
   const visible = selected ? articles.filter(article => article.category === selected) : articles;
+
+  function selectCategory(nextCategory: string) {
+    const next = new URLSearchParams(params);
+    if (nextCategory) next.set("category", nextCategory);
+    else next.delete("category");
+    setParams(next, { replace: true });
+  }
 
   return (
     <Section>
@@ -24,15 +48,24 @@ export const Articles: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <label htmlFor="article-topic" className="font-semibold">Topic</label>
-          <select id="article-topic" className="form-select w-full sm:w-auto" value={selected}
-            onChange={event => setParams(event.target.value ? { category: event.target.value } : {}, { replace: true })}>
-            <option value="">All topics</option>
-            {topics.map(topic => <option key={topic}>{topic}</option>)}
+        <label className="block lg:hidden font-semibold">Article category
+          <select className="form-select mt-2 w-full" value={selected} onChange={e => selectCategory(e.target.value)}>
+            {filters.map(({ label, value, count }) => (
+              <option key={value} value={value}>{label} ({count})</option>
+            ))}
           </select>
-          <span role="status" className="text-sm">{visible.length} {visible.length === 1 ? "article" : "articles"}</span>
+        </label>
+        <div className="hidden lg:block">
+          <div role="group" aria-label="Article category" className="segmented-switcher">
+            {filters.map(({ label, value, count }) => (
+              <button key={value} aria-pressed={selected === value} onClick={() => selectCategory(value)}
+                className={`segmented-tab min-h-9 text-sm ${selected === value ? "active" : ""}`}>
+                {label} <span className="ml-1 font-mono text-xs text-primary">{count}</span>
+              </button>
+            ))}
+          </div>
         </div>
+        <span role="status" className="sr-only">{visible.length} {visible.length === 1 ? "article" : "articles"}</span>
         <div className="grid grid-cols-1 gap-4">
           {visible.map((article) => (
             <Link
@@ -42,7 +75,7 @@ export const Articles: React.FC = () => {
             >
               <div className="space-y-3 flex-1 text-left">
                 <div className="flex flex-wrap items-center gap-3 text-xs text-neutral-foreground">
-                  <span className="font-semibold text-primary">{article.category}</span>
+                  <TopicBadges category={article.category} topic={article.topic} />
                   <time dateTime={article.date}>{article.date}</time>
                   <span className="w-1 h-1 rounded-full bg-border" />
                   <span className="flex items-center gap-1">

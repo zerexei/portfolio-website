@@ -1,22 +1,28 @@
 import type { ComponentType } from "react";
 import type { MDXComponents } from "@/components/mdx/MdxComponents";
 
-export interface ArticleFrontmatter {
+export const topics = ["Backend", "Frontend", "Databases", "DevOps", "Career", "Architecture", "Real-Time", "AI"] as const;
+
+export interface ContentTopics {
+  category: typeof topics[number];
+  topic?: typeof topics[number];
+}
+
+export interface ArticleFrontmatter extends ContentTopics {
   id: string;
   slug: string;
   title: string;
   description: string;
   date: string;
   readTime: string;
-  category: string;
 }
 
-export interface SystemDesignFrontmatter {
+export interface SystemDesignFrontmatter extends ContentTopics {
+  order?: number;
   id: string;
   slug: string;
   title: string;
   description: string;
-  category: string;
   icon: string;
   chart: string;
   tradeoffs: string[];
@@ -54,7 +60,7 @@ const systemDesignModules = import.meta.glob<MDXModule<SystemDesignFrontmatter>>
 
 export const systemDesigns: SystemDesignFrontmatter[] = Object.values(
   systemDesignModules
-).map((mod) => mod.frontmatter);
+).map((mod) => mod.frontmatter).sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity));
 
 export const getSystemDesignBySlug = (slug?: string) => {
   if (!slug) return undefined;

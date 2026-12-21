@@ -1,21 +1,9 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Cpu } from "lucide-react";
+import { ArrowRight, Cpu } from "lucide-react";
+import { TopicBadges } from "../components/common/TopicBadges";
 import { Section } from "../components/common/Section";
 import { systemDesigns } from "@/content";
 import routes from "@/routes";
-
-const topics = [
-  "SaaS architecture",
-  "Real-time systems and integrations",
-  "Reliability and performance",
-  "Infrastructure and operations",
-  "AI and experimental systems",
-];
-const groups = [...new Set([...topics, ...systemDesigns.map(design => design.category)])].map(topic => ({
-  topic,
-  id: topic.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-  designs: systemDesigns.filter(design => design.category === topic),
-})).filter(group => group.designs.length);
 
 export function SystemDesign() {
   return (
@@ -27,30 +15,23 @@ export function SystemDesign() {
           </h1>
           <p className="text-lg">Explore the decisions and trade-offs behind my projects and architecture studies.</p>
         </header>
-        <nav aria-label="System design topics" className="flex flex-wrap gap-x-5 gap-y-3">
-          {groups.map(({ topic, id, designs }) => (
-            <Link key={id} to={`#${id}`} className="text-sm text-primary font-semibold hover:underline">
-              {topic} ({designs.length})
+        <div className="grid gap-4">
+          {systemDesigns.map(design => (
+            <Link key={design.slug} to={routes.systemDesignDetail.getPath(design.slug)}
+              className="card group flex flex-col md:flex-row md:items-center justify-between w-full p-5 md:p-6 hover:border-primary/30 hover:-translate-y-0.5 transition-all duration-200 text-left">
+              <div className="flex-1 space-y-3">
+                <TopicBadges category={design.category} topic={design.topic} />
+                <h2 className="text-xl font-bold group-hover:text-primary">{design.title}</h2>
+                <p className="text-sm text-neutral-foreground leading-relaxed max-w-2xl">{design.description}</p>
+              </div>
+              <div className="hidden md:block md:pl-8 shrink-0">
+                <div className="icon-box group-hover:bg-primary-tint group-hover:text-primary transition-colors">
+                  <ArrowRight size={16} />
+                </div>
+              </div>
             </Link>
           ))}
-        </nav>
-        {groups.map(({ topic, id, designs }) => (
-          <section key={id} aria-labelledby={id}>
-            <h2 id={id} className="text-2xl font-bold tracking-tight mb-4">{topic}</h2>
-            <div className="card divide-y divide-border">
-              {designs.map(design => (
-                <Link key={design.slug} to={routes.systemDesignDetail.getPath(design.slug)}
-                  className="group flex items-start gap-3 p-5 hover:bg-primary-tint">
-                  <div className="grow space-y-2">
-                    <h3 className="font-semibold group-hover:text-primary">{design.title}</h3>
-                    <p className="text-sm text-neutral-foreground leading-relaxed">{design.description}</p>
-                  </div>
-                  <ArrowUpRight size={18} className="shrink-0 text-primary" />
-                </Link>
-              ))}
-            </div>
-          </section>
-        ))}
+        </div>
       </div>
     </Section>
   );

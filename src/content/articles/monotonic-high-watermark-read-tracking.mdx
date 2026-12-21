@@ -5,7 +5,8 @@ title: "Replacing Per-Message Read Tracking with a Monotonic High-Watermark Mode
 description: "How shifting from granular message status rows to a monotonic high-watermark can reduce database writes in a real-time chat platform."
 date: "2026-05-25"
 readTime: "5 min read"
-category: "Backend Engineering"
+category: "Backend"
+topic: "Databases"
 ---
 
 Tracking message read status in group chats and multi-channel support inboxes is notoriously expensive. The naive architectural approach creates a join table recording read receipts for every message and recipient pair:
