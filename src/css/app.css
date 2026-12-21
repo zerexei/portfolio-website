@@ -55,3 +55,31 @@ html.light { --neutral-foreground: var(--slate-600); }
   background-color: var(--card) !important;
   color: var(--foreground) !important;
 }
+
+@media print {
+  body:has(#resume) :is(header, footer):not(#resume header) { display: none; }
+  main:has(#resume) :is(.section-container, .section-container > div) {
+    padding: 0;
+    max-width: none;
+  }
+  #resume, #resume * {
+    margin: 0;
+    color: #162438;
+    font-family: Arial, sans-serif;
+    font-size: 10pt;
+    font-variant-ligatures: none;
+    line-height: 1.22;
+  }
+  #resume h1 { font-size: 20pt; letter-spacing: normal; }
+  #resume header > div { margin-block: 4pt; }
+  #resume header > div :is(p, a) { font-size: 8.75pt; }
+  #resume header > p:first-of-type, #resume h3 { font-size: 11pt; margin-bottom: 3pt; }
+  #resume h2 {
+    margin: 7pt 0 3pt;
+    font-size: 11pt;
+    color: #075985;
+    border-bottom: 1px solid #cbd5e1;
+  }
+  #resume li { gap: 5pt; margin-top: 3pt; break-inside: avoid; }
+  #resume a, #resume li > span:first-child { color: #075985; }
+}
