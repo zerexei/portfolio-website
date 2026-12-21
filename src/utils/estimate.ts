@@ -14,8 +14,10 @@ export function estimate(service: ServiceItem, selected: string[] = []) {
   return { available, price, chosen };
 }
 
-export function serviceDetailsUrl(service: ServiceItem, selected: string[]) {
-  const params = new URLSearchParams({ slug: service.slug });
+export function serviceDetailsParams(service: ServiceItem, selected: string[], current: URLSearchParams) {
+  const params = new URLSearchParams(current);
+  params.set("slug", service.slug);
+  params.delete("extra");
   for (const extra of estimate(service, selected).chosen) params.append("extra", extra.name);
-  return `/services?${params}`;
+  return params;
 }

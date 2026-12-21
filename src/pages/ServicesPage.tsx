@@ -3,7 +3,7 @@ import { Section } from "../components/common/Section";
 import { ServiceDrawer } from "../components/services/ServiceDrawer";
 import { families, SERVICES } from "../data/services";
 import { projectEmail } from "../utils/brief";
-import { estimate } from "../utils/estimate";
+import { estimate, serviceDetailsParams } from "../utils/estimate";
 import { matchServices } from "../utils/matchServices";
 import { useState } from "react";
 
@@ -118,7 +118,18 @@ export function ServicesPage() {
         </div>
         <a href={projectEmail(undefined, [], query)} className="button button-primary">Discuss a custom project</a>
       </div>
-      {active && <ServiceDrawer service={active} selected={params.getAll("extra")} onClose={() => change("slug")} query={query} />}
+      {active && (
+        <ServiceDrawer
+          service={active}
+          selected={params.getAll("extra")}
+          onSelectionChange={selected => setParams(serviceDetailsParams(active, selected, params), {
+            replace: true,
+            preventScrollReset: true,
+          })}
+          onClose={() => change("slug")}
+          query={query}
+        />
+      )}
     </Section>
   );
 }
