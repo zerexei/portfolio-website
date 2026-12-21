@@ -5,13 +5,10 @@ import { Services } from '../components/layout/Services';
 import { ProblemSolutions } from '../components/services/ProblemSolutions';
 import { Workflow } from '../components/layout/Workflow';
 import { Section } from '../components/common/Section';
-import { projects } from '../data/projects';
 import { resumeData } from '../data/resume';
 import { Calendar, Mail } from 'lucide-react';
 
 export const Home: React.FC = () => {
-  const caseStudies = projects.filter(p => p.featuredDetails);
-  const otherProjects = projects.filter(p => !p.featuredDetails);
   const calendlyUrl = resumeData.calendly || "https://calendly.com/angeloarcillas64";
 
   return (
@@ -23,7 +20,7 @@ export const Home: React.FC = () => {
 
       {/* 2. Technical Proof & Portfolio */}
       <Section id="case-studies" className="border-b border-border bg-card/40">
-        <PortfolioHub caseStudies={caseStudies} otherProjects={otherProjects} />
+        <PortfolioHub />
       </Section>
 
       {/* 3. Problem -> Solution Architecture (Backend pain points resolved) */}
