@@ -1,8 +1,7 @@
 import React from 'react';
 import { Hero } from '../components/layout/Hero';
 import { PortfolioHub } from '../components/projects/PortfolioHub';
-import { Services } from '../components/layout/Services';
-import { ProblemSolutions } from '../components/services/ProblemSolutions';
+import { Services, Estimator } from '../components/layout/Services';
 import { Workflow } from '../components/layout/Workflow';
 import { Section } from '../components/common/Section';
 import { resumeData } from '../data/resume';
@@ -18,25 +17,10 @@ export const Home: React.FC = () => {
         <Hero />
       </Section>
 
-      {/* 2. Technical Proof & Portfolio */}
-      <Section id="case-studies" className="border-b border-border bg-card/40">
-        <PortfolioHub />
-      </Section>
-
-      {/* 3. Problem -> Solution Architecture (Backend pain points resolved) */}
-      <Section id="problems-solved" className="border-b border-border">
-        <ProblemSolutions />
-      </Section>
-
-      {/* 4. Engineering Solutions & Pricing Estimator */}
-      <Section id="services" className="border-b border-border bg-card/40">
-        <Services />
-      </Section>
-
-      {/* 5. Collaboration Blueprint */}
-      <Section id="workflow" className="border-b border-border">
-        <Workflow />
-      </Section>
+      <Section id="services"><Services /></Section>
+      <Section id="case-studies" className="bg-card/40"><PortfolioHub /></Section>
+      <Section id="workflow"><Workflow /></Section>
+      <Section id="estimate"><Estimator /></Section>
 
       {/* 6. Final CTA */}
       <Section id="contact" className="bg-card text-center pt-16 md:pt-24">

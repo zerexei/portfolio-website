@@ -16,15 +16,6 @@
 }
 ::-webkit-scrollbar-thumb:hover { background-color: var(--neutral-hover); }
 
-/* ─── Marquee animation (RaceConditionDemo only) ─── */
-@keyframes marquee {
-  0%   { left: 0%;  opacity: 0; }
-  15%  { opacity: 1; }
-  85%  { opacity: 1; }
-  100% { left: 72%; opacity: 1; }
-}
-.animate-marquee { animation: marquee 1.2s ease-in-out forwards; }
-
 /* ─── Project-scope layout + tag utilities ─── */
 @layer components {
   .section-container {
