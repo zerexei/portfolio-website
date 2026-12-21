@@ -16,6 +16,7 @@ export interface SystemDesignFrontmatter {
   slug: string;
   title: string;
   description: string;
+  category: string;
   icon: string;
   chart: string;
   tradeoffs: string[];
