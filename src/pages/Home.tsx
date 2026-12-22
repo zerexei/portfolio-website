@@ -1,4 +1,3 @@
-import { projectEmail } from "../utils/brief";
 import React from 'react';
 import { Hero } from '../components/layout/Hero';
 import { PortfolioHub } from '../components/projects/PortfolioHub';
@@ -7,7 +6,7 @@ import { Workflow } from '../components/layout/Workflow';
 import { Section } from '../components/common/Section';
 import { resumeData } from '../data/resume';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Calendar, Mail } from 'lucide-react';
+import { ArrowUpRight, Calendar } from 'lucide-react';
 
 const problems = [
   {
@@ -80,7 +79,7 @@ export const Home: React.FC = () => {
           <p className="text-(--neutral-foreground) text-base md:text-lg leading-relaxed">
             Have an idea, an existing application, or a problem you need help solving? Let&apos;s figure out the next step together.
           </p>
-          <div className="flex flex-wrap justify-center gap-4 pt-4">
+          <div className="flex justify-center pt-4">
             <a
               href={calendlyUrl}
               target="_blank"
@@ -88,12 +87,6 @@ export const Home: React.FC = () => {
               className="button button-primary button-lg"
             >
               <Calendar size={18} className="mr-1.5" /> Schedule a call
-            </a>
-            <a
-              href={projectEmail()}
-              className="button button-secondary button-lg"
-            >
-              <Mail size={18} className="mr-1.5" /> Email me
             </a>
           </div>
         </div>
