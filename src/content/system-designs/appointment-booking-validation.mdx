@@ -31,8 +31,6 @@ chart: |
           ChatGateway -->|7. Conversational Confirmation| User
       end
 
-      classDef default fill:#ffffff,stroke:#000000,stroke-width:1.5px,color:#000000;
-      classDef storage fill:#f4f4f4,stroke:#000000,stroke-width:1.5px,color:#000000;
       class ConfigStore,DB storage;
 tradeoffs:
   - "**Deterministic Backend Logic over AI Reasoning:** Large Language Models are probabilistic text generators that cannot reliably compute calendar math, timezone transitions, or prevent race conditions. All validation is moved into deterministic backend code."
@@ -42,9 +40,7 @@ tradeoffs:
 
 import { Mermaid } from "@/components/common/Mermaid";
 
-<div className="card p-6 md:p-8">
-  <Mermaid chart={frontmatter.chart} />
-</div>
+<Mermaid chart={frontmatter.chart} />
 
 In conversational scheduling systems (such as medical clinics, legal consultations, and enterprise service platforms), integrating Large Language Models (LLMs) offers a natural, user-friendly interface. Users can simply type: *"Can I book a consultation with Dr. Smith sometime next Tuesday afternoon?"*
 

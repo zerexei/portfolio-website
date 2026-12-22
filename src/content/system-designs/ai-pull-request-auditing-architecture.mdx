@@ -23,7 +23,6 @@ chart: |
      Idem --> CI
      Leak --> CI
      CI -->|Pass| Merge[Production Deployment]
-     classDef default fill:#ffffff,stroke:#000000,stroke-width:1.5px,color:#000000;
 
 ---
 
@@ -33,9 +32,7 @@ Instead, code auditing must elevate to a system-level blast-radius analysis: ins
 
 import { Mermaid } from "@/components/common/Mermaid";
 
-<div className="card p-6 md:p-8">
-  <Mermaid chart={frontmatter.chart} />
-</div>
+<Mermaid chart={frontmatter.chart} />
 
 ---
 

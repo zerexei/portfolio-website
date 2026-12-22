@@ -39,8 +39,6 @@ chart: |
           Dashboard -->|6. Single-Click Human Authorization| Broadcast[Public Safety Warning Broadcast]
       end
 
-      classDef default fill:#ffffff,stroke:#000000,stroke-width:1.5px,color:#000000;
-      classDef storage fill:#f4f4f4,stroke:#000000,stroke-width:1.5px,color:#000000;
       class PostGIS,HydroDB storage;
 ---
 
@@ -56,9 +54,7 @@ The following design separates retrieval, spatial calculations and drafting so t
 
 import { Mermaid } from "@/components/common/Mermaid";
 
-<div className="card p-6 md:p-8">
-  <Mermaid chart={frontmatter.chart} />
-</div>
+<Mermaid chart={frontmatter.chart} />
 
 ---
 

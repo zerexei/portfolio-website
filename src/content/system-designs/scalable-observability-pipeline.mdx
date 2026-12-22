@@ -33,8 +33,6 @@ chart: |
           Tempo -->|Trace Blocks > 48h| S3
       end
 
-      classDef default fill:#ffffff,stroke:#000000,stroke-width:1.5px,color:#000000;
-      classDef storage fill:#f4f4f4,stroke:#000000,stroke-width:1.5px,color:#000000;
       class Prom,Loki,Tempo,FastDisk,S3 storage;
 tradeoffs:
   - "**Vendor-Agnostic OpenTelemetry Pipeline:** Decoupling instrumentation via OpenTelemetry Collector avoids proprietary agent lock-in and allows swapping storage backends with zero code changes."
@@ -45,9 +43,7 @@ tradeoffs:
 
 import { Mermaid } from "@/components/common/Mermaid";
 
-<div className="card p-6 md:p-8">
-  <Mermaid chart={frontmatter.chart} />
-</div>
+<Mermaid chart={frontmatter.chart} />
 
 As backend architectures transition from monolithic codebases to distributed microservices and asynchronous worker pools, operational visibility becomes the primary bottleneck in engineering velocity.
 

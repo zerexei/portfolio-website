@@ -30,8 +30,6 @@ chart: |
           RetryPolicy -->|Attempts Exhausted: Record Trip| RecordFail[Record Failure Count & Trip Breaker]
           RecordFail --> FastFallback
       end
-
-      classDef default fill:#ffffff,stroke:#000000,stroke-width:1.5px,color:#000000;
 tradeoffs:
   - "**Circuit Breaker Isolation vs. Unbounded Retries:** Immediately trips to `OPEN` when provider error rates exceed 50%, sparing application threads and preventing cascading exhaustion."
   - "**Full Jitter Exponential Backoff:** Replaces fixed linear retries with randomized backoff intervals, completely eliminating thundering herd synchronization against recovering upstream servers."
@@ -40,9 +38,7 @@ tradeoffs:
 
 import { Mermaid } from "@/components/common/Mermaid";
 
-<div className="card p-6 md:p-8">
-  <Mermaid chart={frontmatter.chart} />
-</div>
+<Mermaid chart={frontmatter.chart} />
 
 In modern backend architectures, almost every core workflow depends on external HTTP services: payment gateways, credit check APIs, identity verification tools, and CRM platforms.
 

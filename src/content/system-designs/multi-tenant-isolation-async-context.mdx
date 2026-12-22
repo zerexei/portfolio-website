@@ -29,8 +29,6 @@ chart: |
           WorkerScope -->|8. Isolated Execution| WorkerHandler[Job Execution Logic]
       end
 
-      classDef default fill:#ffffff,stroke:#000000,stroke-width:1.5px,color:#000000;
-      classDef storage fill:#f4f4f4,stroke:#000000,stroke-width:1.5px,color:#000000;
       class DB,Queue storage;
 tradeoffs:
   - "**Automatic ORM Interception vs. Manual Filtering:** Enforcing `tenant_id` at the database middleware layer eliminates developer cognitive load and prevents catastrophic cross-tenant data leaks."
@@ -40,9 +38,7 @@ tradeoffs:
 
 import { Mermaid } from "@/components/common/Mermaid";
 
-<div className="card p-6 md:p-8">
-  <Mermaid chart={frontmatter.chart} />
-</div>
+<Mermaid chart={frontmatter.chart} />
 
 In multi-tenant SaaS architectures, shared infrastructure (pooled compute instances and shared database clusters) provides superior cost efficiency and operational simplicity over maintaining isolated infrastructure per customer.
 

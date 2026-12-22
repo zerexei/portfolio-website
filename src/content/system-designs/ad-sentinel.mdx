@@ -31,9 +31,7 @@ import { Mermaid } from "@/components/common/Mermaid";
 
 A river or rainfall reading at or above a configured threshold triggers an assessment. The system combines sensor readings with local population data to estimate which communities could be affected. Snowflake Cortex Search retrieves relevant standard operating procedures (SOPs) to guide the AI-generated recommendations.
 
-<div className="card p-6 md:p-8">
-  <Mermaid chart={frontmatter.chart} />
-</div>
+<Mermaid chart={frontmatter.chart} />
 
 - **Automatic dispatch** sends public advisories by SMS and email and alerts responders to prepare for deployment.
 - **Commander approval** is required before issuing directives to deploy rescue boats or open evacuation centers.

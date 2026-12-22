@@ -30,8 +30,6 @@ chart: |
           Commit1 -->|Cache & Return HTTP 201 Created| Success[Return 201 Created to Client A]
       end
 
-      classDef default fill:#ffffff,stroke:#000000,stroke-width:1.5px,color:#000000;
-      classDef storage fill:#f4f4f4,stroke:#000000,stroke-width:1.5px,color:#000000;
       class Redis,DB storage;
 tradeoffs:
   - "**Pessimistic Locking vs. Optimistic Versioning:** Selected pessimistic row-level locking (`SELECT ... FOR UPDATE`) because reservation write contention spikes sharply around specific popular slots, avoiding wasted retry cycles under load."
@@ -41,9 +39,7 @@ tradeoffs:
 
 import { Mermaid } from "@/components/common/Mermaid";
 
-<div className="card p-6 md:p-8">
-  <Mermaid chart={frontmatter.chart} />
-</div>
+<Mermaid chart={frontmatter.chart} />
 
 In high-concurrency reservation systems (consultations, meeting spaces, or healthcare appointments), the "double booking" problem is a classic **Time-of-Check to Time-of-Use (TOCTOU)** race condition.
 

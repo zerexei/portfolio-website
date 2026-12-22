@@ -19,8 +19,6 @@ chart: |
       
       Ordered -->|Layered Ordering| P4[Phase 4: Coordinate Assignment]
       P4 -->|Pixel Coordinates X, Y| Canvas[Render Canvas / React Flow UI]
-
-      classDef default fill:#ffffff,stroke:#000000,stroke-width:1.5px,color:#000000;
 tradeoffs:
   - "**Network-Simplex vs. Longest Path:** Network-simplex solves an integer linear programming problem to minimize total edge span, producing compact and visually readable hierarchies."
   - "**Deterministic Layout Stability:** Preserving consistent node insertion order and assigning edge weights prevents jarring layout recalculations during dynamic canvas updates."
@@ -29,9 +27,7 @@ tradeoffs:
 
 import { Mermaid } from "@/components/common/Mermaid";
 
-<div className="card p-6 md:p-8">
-  <Mermaid chart={frontmatter.chart} />
-</div>
+<Mermaid chart={frontmatter.chart} />
 
 Dagre implements a variation of the Sugiyama framework to position directed graphs cleanly.
 

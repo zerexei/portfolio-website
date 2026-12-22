@@ -34,8 +34,6 @@ chart: |
           AgentDirect -->|9. Real-Time Conversation Stream| AgentClient
       end
 
-      classDef default fill:#ffffff,stroke:#000000,stroke-width:1.5px,color:#000000;
-      classDef storage fill:#f4f4f4,stroke:#000000,stroke-width:1.5px,color:#000000;
       class RedisState,Queue storage;
 tradeoffs:
   - "**Single Authoritative Owner State Machine:** Enforcing a strict finite state machine (`BOT_ACTIVE`, `HANDOFF_PENDING`, `AGENT_ACTIVE`) eliminates split-brain routing where bots and human agents reply simultaneously."
@@ -45,9 +43,7 @@ tradeoffs:
 
 import { Mermaid } from "@/components/common/Mermaid";
 
-<div className="card p-6 md:p-8">
-  <Mermaid chart={frontmatter.chart} />
-</div>
+<Mermaid chart={frontmatter.chart} />
 
 In modern customer engagement and support platforms, hybrid routing is standard: an AI conversational bot handles initial intake, and when intent escalation or sentiment degradation occurs, the ticket is transferred to a human agent.
 

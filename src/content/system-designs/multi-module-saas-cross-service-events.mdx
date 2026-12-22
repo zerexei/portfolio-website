@@ -28,8 +28,6 @@ chart: |
           BillingConsumer -->|4. Generate Invoice| BillingDB[(Billing Database)]
       end
 
-      classDef default fill:#ffffff,stroke:#000000,stroke-width:1.5px,color:#000000;
-      classDef storage fill:#f4f4f4,stroke:#000000,stroke-width:1.5px,color:#000000;
       class Outbox,ChatDB,BillingDB storage;
 tradeoffs:
   - "**Asynchronous Event Bus vs. Direct Module Coupling:** Decoupling internal modules via events prevents circular dependencies and allows services to deploy and scale independently."
@@ -39,9 +37,7 @@ tradeoffs:
 
 import { Mermaid } from "@/components/common/Mermaid";
 
-<div className="card p-6 md:p-8">
-  <Mermaid chart={frontmatter.chart} />
-</div>
+<Mermaid chart={frontmatter.chart} />
 
 As monolithic SaaS architectures expand, tight coupling between features (booking, payments, chat, analytics) slows velocity and causes cascading failures. 
 

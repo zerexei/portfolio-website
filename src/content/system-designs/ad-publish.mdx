@@ -22,8 +22,6 @@ chart: |
       Workers -->|6. Retry & Backoff on Failure| Stream
       Workers -->|7. Max Retries Exhausted| DLQ[(Dead Letter Queue / DLQ)]
 
-      classDef default fill:#ffffff,stroke:#000000,stroke-width:1.5px,color:#000000;
-      classDef storage fill:#f4f4f4,stroke:#000000,stroke-width:1.5px,color:#000000;
 
       class Redis,DB,DLQ storage;
 tradeoffs:
@@ -40,7 +38,5 @@ A team adapts a single draft for X, LinkedIn and Facebook. Imagine LinkedIn acce
 
 The delivery engine saves progress at each step. Workers resume interrupted tasks from their last checkpoint and move repeatedly failing jobs into a separate queue for review.
 
-<div className="card p-6 md:p-8">
-  <Mermaid chart={frontmatter.chart} />
-</div>
+<Mermaid chart={frontmatter.chart} />
 

@@ -21,8 +21,6 @@ chart: |
       FlagEngine -->|Gradual Percentage Rollout| BetaTenants[Beta Tenant Cohort]
       FlagEngine -->|100% Rollout upon Health Verification| AllUsers[General Availability]
 
-      classDef default fill:#ffffff,stroke:#000000,stroke-width:1.5px,color:#000000;
-      classDef storage fill:#f4f4f4,stroke:#000000,stroke-width:1.5px,color:#000000;
       class FlagEngine storage;
 tradeoffs:
   - "**Trunk-Based Delivery vs. Git Flow:** Replaced long-lived branches with small, atomic daily PRs, eliminating painful merge conflicts and release freezes."
@@ -32,9 +30,7 @@ tradeoffs:
 
 import { Mermaid } from "@/components/common/Mermaid";
 
-<div className="card p-6 md:p-8">
-  <Mermaid chart={frontmatter.chart} />
-</div>
+<Mermaid chart={frontmatter.chart} />
 
 Traditional Git Flow with long-lived branches creates merge conflicts and high-friction release cycles. Modern high-velocity teams rely on Trunk-Based Development backed by dynamic feature flags.
 

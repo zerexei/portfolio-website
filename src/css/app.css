@@ -52,15 +52,9 @@ html.light { --neutral-foreground: var(--slate-600); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* Mermaid injects its own SVG theme independently of the page theme. */
-.mermaid .edgeLabel p {
-  background-color: var(--card) !important;
-  color: var(--foreground) !important;
 }
 
 @media print {

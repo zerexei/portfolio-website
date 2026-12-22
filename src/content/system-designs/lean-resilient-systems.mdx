@@ -27,8 +27,6 @@ chart: |
           Relayer -->|5. Max Retries Exhausted| DLQ[(Dead Letter Table / Alert)]
       end
 
-      classDef default fill:#ffffff,stroke:#000000,stroke-width:1.5px,color:#000000;
-      classDef storage fill:#f4f4f4,stroke:#000000,stroke-width:1.5px,color:#000000;
       class Cache,DB,DLQ storage;
 tradeoffs:
   - "**Transactional Outbox vs. Heavy Multi-Node Brokers:** Utilizing an in-database outbox with `SKIP LOCKED` delivers at-least-once delivery semantics without the operational burden and cloud cost of multi-broker Kafka clusters."
@@ -38,9 +36,7 @@ tradeoffs:
 
 import { Mermaid } from "@/components/common/Mermaid";
 
-<div className="card p-6 md:p-8">
-  <Mermaid chart={frontmatter.chart} />
-</div>
+<Mermaid chart={frontmatter.chart} />
 
 In startup and mid-stage engineering, a pervasive misconception is that system reliability requires massive enterprise cloud infrastructure: multi-region active-active clusters, distributed consensus protocols, and expensive managed message broker tiers.
 

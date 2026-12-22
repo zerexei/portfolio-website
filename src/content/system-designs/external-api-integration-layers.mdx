@@ -33,8 +33,6 @@ chart: |
           Cron -->|11. Repair Drift| DB
       end
 
-      classDef default fill:#ffffff,stroke:#000000,stroke-width:1.5px,color:#000000;
-      classDef storage fill:#f4f4f4,stroke:#000000,stroke-width:1.5px,color:#000000;
       class DB,DLQ,HookLog storage;
 tradeoffs:
   - "**Transactional Outbox vs. Synchronous API Calls:** Decoupling external HTTP calls into an in-database outbox prevents external provider latency spikes and 60-second timeouts from starving web server thread pools."
@@ -45,9 +43,7 @@ tradeoffs:
 
 import { Mermaid } from "@/components/common/Mermaid";
 
-<div className="card p-6 md:p-8">
-  <Mermaid chart={frontmatter.chart} />
-</div>
+<Mermaid chart={frontmatter.chart} />
 
 Integrating with third-party APIs (payment gateways, messaging providers, and partner logistics platforms) is one of the most failure-prone domains in software engineering. When systems fail in production, developers often blame the provider: *"Their API timed out,"* *"They sent duplicate webhooks,"* or *"Their server returned 500 errors."*
 
