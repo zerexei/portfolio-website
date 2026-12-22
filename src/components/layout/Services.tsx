@@ -1,3 +1,4 @@
+import { actionLink } from "../common/linkStyles";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { families } from "../../data/services";
@@ -14,7 +15,7 @@ export function Services() {
           </Link>
         ))}
       </div>
-      <Link className="inline-flex items-center gap-1 text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:underline" to="/services">View services &amp; pricing <ArrowRight size={16} aria-hidden /></Link>
+      <Link className={actionLink} to="/services">View services &amp; pricing <ArrowRight size={16} aria-hidden /></Link>
     </div>
   );
 }

@@ -1,6 +1,9 @@
 import type { ComponentPropsWithoutRef } from "react";
 
 export const mdxComponents = {
+  a: (props: ComponentPropsWithoutRef<"a">) => (
+    <a className="text-primary underline underline-offset-4 hover:decoration-2 focus-visible:decoration-2" {...props} />
+  ),
   h1: ({ children, ...props }: ComponentPropsWithoutRef<"h1">) => (
     <h1 className="text-3xl font-bold mt-12 mb-6" {...props}>
       {children}

@@ -1,6 +1,7 @@
 import { metadata } from "./metadata";
 import { useEffect } from "react";
-import { createBrowserRouter, RouterProvider, useLocation, Link } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, useLocation } from "react-router-dom";
+import { NotFound } from "@/components/common/NotFound";
 import { Layout } from "@/components/layout/Layout";
 import routes from "@/routes";
 
@@ -98,7 +99,7 @@ const router = createBrowserRouter([
       },
       {
         path: "*",
-        element: <div className="section-container mt-24"><h1 className="text-3xl font-bold">Page not found</h1><Link className="text-primary" to="/">Return home</Link></div>,
+        element: <NotFound />,
       },
     ],
   },
