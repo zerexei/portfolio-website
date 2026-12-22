@@ -11,6 +11,17 @@ export interface Experience {
 
 const experience: Experience[] = [
   {
+    heading: "INDEPENDENT ENGINEERING",
+    period: "Jan 2026 - Present",
+    technologies: ["Python", "FastAPI", "React.js", "PostgreSQL", "Redis", "Docker"],
+    portfolioHighlight: "Built a Python HTTP client with retries and circuit breakers to isolate third-party failures.",
+    achievements: [
+      "Engineered a fault-tolerant asynchronous job execution engine using the transactional outbox pattern (PostgreSQL + Redis Streams), worker heartbeat leases, dead-letter queue (DLQ) routing, and idempotency keys to ensure durable task delivery and recovery from worker crashes.",
+      "Designed a high-throughput log ingestion and telemetry platform, aggregating structured service logs to generate operational insights, calculate SLA metrics, and track error trends.",
+      "Prototyping RAG pipelines in Python, implementing chunking strategies, vector embeddings, and hybrid search to improve retrieval relevance and context accuracy.",
+    ],
+  },
+  {
     heading: "PROFESSIONAL EXPERIENCE",
     role: "Mid–Senior Web Developer",
     company: "PurpleBug Inc.",
@@ -26,17 +37,6 @@ const experience: Experience[] = [
       "Improved platform reliability through asynchronous processing, automated retries, idempotent webhook handling, and database-level consistency guarantees across unreliable third-party integrations.",
       "Owned production infrastructure and deployment workflows on AWS, automating CI/CD pipelines and supporting high availability and zero-downtime releases.",
       "Collaborated with cross-functional teams to translate business requirements into technical solutions while mentoring junior engineers through architecture discussions, code reviews, and testing practices.",
-    ],
-  },
-  {
-    heading: "INDEPENDENT ENGINEERING",
-    period: "Jan 2026 - Present",
-    technologies: ["Python", "FastAPI", "React.js", "PostgreSQL", "Redis", "Docker"],
-    portfolioHighlight: "Built a Python HTTP client with retries and circuit breakers to isolate third-party failures.",
-    achievements: [
-      "Engineered a fault-tolerant asynchronous job execution engine using the transactional outbox pattern (PostgreSQL + Redis Streams), worker heartbeat leases, dead-letter queue (DLQ) routing, and idempotency keys to ensure durable task delivery and recovery from worker crashes.",
-      "Designed a high-throughput log ingestion and telemetry platform, aggregating structured service logs to generate operational insights, calculate SLA metrics, and track error trends.",
-      "Prototyping RAG pipelines in Python, implementing chunking strategies, vector embeddings, and hybrid search to improve retrieval relevance and context accuracy.",
     ],
   },
 ];
