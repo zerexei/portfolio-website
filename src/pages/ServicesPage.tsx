@@ -7,7 +7,7 @@ import { resumeData } from "../data/resume";
 import { projectEmail } from "../utils/brief";
 import { estimate, serviceDetailsParams } from "../utils/estimate";
 import { matchServices } from "../utils/matchServices";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const filters = [
   ["", "All"],
@@ -28,11 +28,24 @@ export function ServicesPage() {
   const [params, setParams] = useSearchParams();
   const finder = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState(params.get("q") ?? "");
+  const [appliedQuery, setAppliedQuery] = useState(query);
+
+  useEffect(() => {
+    if (query === appliedQuery) return;
+    const timer = window.setTimeout(() => setAppliedQuery(query), 300);
+    return () => window.clearTimeout(timer);
+  }, [query, appliedQuery]);
+
+  function updateQuery(value: string) {
+    setQuery(value);
+    if (!value.trim()) setAppliedQuery(value);
+  }
+
   const family = filters.find(([key]) => key === params.get("family"))?.[0] ?? "";
   const active = SERVICES.find(s => s.slug === params.get("slug"));
-  const matches = matchServices(SERVICES.filter(s => !family || s.family === family), query);
+  const matches = matchServices(SERVICES.filter(s => !family || s.family === family), appliedQuery);
 
-  const searching = Boolean(query.trim());
+  const searching = Boolean(appliedQuery.trim());
   const groups = Object.entries(families).map(([key, info], index) => {
     const items = matches.filter(service => service.family === key);
     if (!searching) {
@@ -75,7 +88,7 @@ export function ServicesPage() {
           </div>
           <label htmlFor="finder" className="block font-semibold">What would you like to build or improve?</label>
           <input ref={finder} id="finder" type="search" className="form-input w-full text-base" value={query} maxLength={300}
-            onChange={e => setQuery(e.target.value)} placeholder="Try “client portal” or “AI”" />
+            onChange={e => updateQuery(e.target.value)} placeholder="Try “client portal” or “AI”" />
           {searching && (
             <div className={matches.length ? "flex flex-wrap items-center gap-4" : "space-y-2 py-3"}>
               <p role="status" className={matches.length ? undefined : "font-semibold"}>
@@ -86,7 +99,7 @@ export function ServicesPage() {
               {!matches.length && <p className="text-sm text-neutral-foreground">Try a different keyword or clear your filters.</p>}
               <button type="button" className="inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:underline"
                 onClick={() => {
-                  setQuery("");
+                  updateQuery("");
                   if (matches.length) change("q");
                   else setParams({}, { replace: true, preventScrollReset: true });
                   finder.current?.focus();
