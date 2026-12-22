@@ -53,7 +53,7 @@ function ProjectRow({ project }: { project: Project }) {
 export function PortfolioHub() {
   return (
     <div className="space-y-6">
-      <h2 className="text-3xl font-bold">Selected projects</h2>
+      <h2 className="text-3xl font-bold">Projects</h2>
       <div className="border-y border-border divide-y divide-border">
         {featured.map(project => <ProjectRow key={project.id} project={project} />)}
       </div>
