@@ -5,7 +5,7 @@ import { About } from "../components/layout/About";
 import { TechStack } from "../components/layout/TechStack";
 import { resumeData } from "../data/resume";
 
-const contactLink = `inline-flex items-center gap-2 hover:text-primary focus-visible:text-primary print:inline ${linkUnderline}`;
+const contactLink = `inline-flex items-center gap-2 text-primary print:inline ${linkUnderline}`;
 
 const profiles = [
   { icon: Globe, label: "Portfolio", url: resumeData.website },
