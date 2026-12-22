@@ -33,7 +33,7 @@ export const projects: Project[] = [
     title: "Smicos",
     subtitle: "PurpleBug Inc. · 2022–2025",
     description:
-      "I led the development of a customer engagement platform that brings fragmented conversations from 8+ CRM and social platforms into one workspace, helping teams manage leads and follow up consistently.",
+      "At PurpleBug, I led the development of an AI-powered chatbot platform that unifies fragmented customer conversations across 8+ CRM and social platforms, helping businesses automate engagement and manage leads.",
     tech: [
       "Laravel",
       "Vue.js",
@@ -46,11 +46,11 @@ export const projects: Project[] = [
     featuredDetails: {
       scale: "Omnichannel inbox · Unified lead management · 10K+ concurrent connections · 50K+ daily events",
       problem:
-        "When lead conversations were scattered across channels, agents struggled to see who had already replied and which leads still needed follow-up.",
+        "With customer conversations scattered across channels, teams struggled to track each lead’s history and see who needed a follow-up.",
       approach:
-        "I used queues to process incoming events, checked for duplicates and used timestamps to keep conversations in order. WebSockets delivered updates to agents in real time.",
+        "Our team connected the chatbot to a shared inbox so businesses could automate replies across channels and keep each lead’s conversation history in one place.",
       impact:
-        "Optimizing database indexes reduced query latency by about 40%.",
+        "Teams could review a lead’s conversation history and follow up directly from the inbox without checking each platform separately.",
     },
     website: "https://smicos.com",
     caseStudySlug: "solving-out-of-order-webhooks-smicos",
@@ -95,7 +95,7 @@ export const projects: Project[] = [
     featuredDetails: {
       scale: "2M events · ~4.8K events/sec end to end · Earlier local load test",
       problem: "Error logs alone can’t tell teams how often requests succeed or how quickly they finish.",
-      approach: "This learning project tracks request success rates and response times against 30-day targets.",
+      approach: "The platform tracks request success rates and response times against 30-day service-level objectives (SLOs).",
       impact: "The console shows which services are using up their error budgets. Services without eligible traffic appear as unknown.",
       benchmarks: [
         { label: "Earlier build", result: "7,843 events/sec peak ingestion · 100% persisted" },
