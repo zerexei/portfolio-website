@@ -25,7 +25,7 @@ chart: |
           Handler -->|5. Enqueue Async Task| Queue[(Task Queue: Redis / RabbitMQ / SQS)]
           Scope -.->|Serialize Tenant Envelope: tenant_id, correlation_id| Queue
           Queue -->|6. Worker Ingests Task| Worker[Background Job Consumer]
-          Worker -->|7. Reconstructs Context Scope via run()| WorkerScope[Worker Async Context Store]
+          Worker -->|"7. Reconstructs Context Scope via run()"| WorkerScope[Worker Async Context Store]
           WorkerScope -->|8. Isolated Execution| WorkerHandler[Job Execution Logic]
       end
 
