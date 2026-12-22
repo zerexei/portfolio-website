@@ -36,3 +36,16 @@ test("service links preserve the estimate and exclude duplicate or incompatible 
   assert.equal(estimate(service, selected).price, "$1,800");
   assert.deepEqual(serviceDetailsParams(service, [], params).getAll("extra"), []);
 });
+
+test("services stay searchable from the first letter through the full title", () => {
+  for (const service of SERVICES) {
+    for (let length = 1; length <= service.title.length; length++) {
+      const prefix = service.title.slice(0, length).toLowerCase();
+      assert.ok(matchServices(SERVICES, prefix).includes(service), prefix);
+    }
+  }
+  assert.ok(matchServices(SERVICES, "F").some(s => s.slug === "feature-development"));
+  assert.ok(matchServices(SERVICES, "a").some(s => s.slug === "ai-search-workflows"));
+  assert.deepEqual(matchServices(SERVICES, "AI").map(s => s.slug), ["ai-search-workflows"]);
+  assert.equal(matchServices(SERVICES, "for")[0]?.slug, "webhook-form-reliability-fix");
+});
