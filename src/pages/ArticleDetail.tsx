@@ -1,5 +1,4 @@
 import { useParams } from "react-router-dom";
-import { Clock } from "lucide-react";
 import routes from "@/routes";
 import { getArticleBySlug } from "@/content";
 import { ContentPage } from "@/components/common/ContentPage";
@@ -13,12 +12,7 @@ export function ArticleDetail() {
 
   const { frontmatter, default: ArticleContent } = article;
   return (
-    <ContentPage parent={routes.articles} info={frontmatter} metadata={
-      <div className="flex items-center gap-3 text-xs text-neutral-foreground">
-        <time dateTime={frontmatter.date}>{frontmatter.date}</time>
-        <span className="flex items-center gap-1"><Clock size={12} aria-hidden /> {frontmatter.readTime}</span>
-      </div>
-    }>
+    <ContentPage parent={routes.articles} info={frontmatter}>
       <ArticleContent components={mdxComponents} />
     </ContentPage>
   );

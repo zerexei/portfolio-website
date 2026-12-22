@@ -1,9 +1,8 @@
 import React from "react";
 import { Section } from "../components/common/Section";
-import { TopicBadges } from "../components/common/TopicBadges";
+import { ContentCard } from "../components/common/ContentCard";
 import { articles, topics } from "@/content";
-import { Link, useSearchParams } from "react-router-dom";
-import { ArrowRight, Clock } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
 import routes from "@/routes";
 
 const filters = [
@@ -39,11 +38,11 @@ export const Articles: React.FC = () => {
   return (
     <Section>
       <div className="space-y-6 pt-20">
-        <div className="space-y-4 max-w-2xl">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
+        <div className="space-y-4 max-w-3xl">
+          <h1 className="text-3xl md:text-5xl font-bold tracking-tight">
             Articles
           </h1>
-          <p className="text-[var(--neutral-foreground)] text-lg">
+          <p className="text-lg text-neutral-foreground">
             Practical notes on building SaaS products, integrating APIs, improving performance and operating production software.
           </p>
         </div>
@@ -66,34 +65,7 @@ export const Articles: React.FC = () => {
         <span role="status" className="sr-only">{visible.length} {visible.length === 1 ? "article" : "articles"}</span>
         <div className="grid grid-cols-1 gap-4">
           {visible.map((article) => (
-            <Link
-              key={article.id}
-              to={routes.articleDetail.getPath(article.slug)}
-              className="card group flex flex-col md:flex-row md:items-center justify-between w-full p-5 md:p-6 hover:border-primary/30 hover:-translate-y-0.5 transition-all duration-200 text-left"
-            >
-              <div className="space-y-3 flex-1 text-left">
-                <div className="flex flex-wrap items-center gap-3 text-xs text-neutral-foreground">
-                  <TopicBadges category={article.category} topic={article.topic} />
-                  <time dateTime={article.date}>{article.date}</time>
-                  <span className="w-1 h-1 rounded-full bg-border" />
-                  <span className="flex items-center gap-1">
-                    <Clock size={12} /> {article.readTime}
-                  </span>
-                </div>
-                <h2 className="text-xl font-bold group-hover:text-primary transition-colors">
-                  {article.title}
-                </h2>
-                <p className="text-[var(--neutral-foreground)] leading-relaxed max-w-2xl text-sm">
-                  {article.description}
-                </p>
-              </div>
-
-              <div className="hidden md:block md:pl-8 shrink-0">
-                <div className="icon-box group-hover:bg-[var(--primary-tint)] group-hover:text-primary group-hover:border-[var(--primary-border)] transition-all">
-                  <ArrowRight size={16} />
-                </div>
-              </div>
-            </Link>
+            <ContentCard key={article.slug} info={article} to={routes.articleDetail.getPath(article.slug)} />
           ))}
         </div>
       </div>

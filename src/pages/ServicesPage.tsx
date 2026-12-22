@@ -69,10 +69,10 @@ export function ServicesPage() {
 
   return (
     <Section>
-      <div className="space-y-6 pt-16">
+      <div className="space-y-6 pt-20">
         <header className="space-y-4 max-w-3xl">
           <h1 className="text-3xl md:text-5xl font-bold tracking-tight">Software development services</h1>
-          <p className="text-base md:text-lg">I build web applications, connect business tools and improve existing software. I can own a project or work alongside your team.</p>
+          <p className="text-lg text-neutral-foreground">I build web applications, connect business tools and improve existing software. I can own a project or work alongside your team.</p>
           <p className="text-sm">Starting prices are in USD. I’ll confirm cost and timing after reviewing your requirements.</p>
         </header>
         <div className="space-y-4">
