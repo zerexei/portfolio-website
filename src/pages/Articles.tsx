@@ -55,15 +55,13 @@ export const Articles: React.FC = () => {
             ))}
           </select>
         </label>
-        <div className="hidden lg:block">
-          <div role="group" aria-label="Article category" className="segmented-switcher">
-            {filters.map(({ label, value, count }) => (
-              <button key={value} aria-pressed={selected === value} onClick={() => selectCategory(value)}
-                className={`segmented-tab min-h-9 text-sm ${selected === value ? "active" : ""}`}>
-                {label} <span className="ml-1 font-mono text-xs text-primary">{count}</span>
-              </button>
-            ))}
-          </div>
+        <div role="group" aria-label="Article category" className="hidden lg:flex flex-wrap gap-2">
+          {filters.map(({ label, value, count }) => (
+            <button key={value} aria-pressed={selected === value} onClick={() => selectCategory(value)}
+              className={`button ${selected === value ? "button-primary" : "button-secondary"}`}>
+              {label} <span className="tabular-nums">({count})</span>
+            </button>
+          ))}
         </div>
         <span role="status" className="sr-only">{visible.length} {visible.length === 1 ? "article" : "articles"}</span>
         <div className="grid grid-cols-1 gap-4">
