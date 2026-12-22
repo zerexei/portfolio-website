@@ -1,12 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { resumeData } from '../../data/resume';
-import { Github, Linkedin, Mail, Calendar, ArrowRight } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowRight } from 'lucide-react';
 import routes from '@/routes';
 
 export const Footer: React.FC = () => {
-  const calendlyUrl = resumeData.calendly;
-
   return (
     <footer className="w-full border-t border-border bg-card py-12 md:py-16 [&_a]:rounded-sm [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-primary">
       <div className="max-w-5xl mx-auto px-6">
@@ -30,14 +28,6 @@ export const Footer: React.FC = () => {
 
           <div className="flex flex-col md:items-end gap-6">
             <div className="flex items-center gap-5">
-              <a
-                href={calendlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary flex items-center gap-1 text-sm underline-offset-4 hover:underline focus-visible:underline"
-              >
-                <Calendar size={18} /> Schedule a call
-              </a>
               {resumeData.upwork && (
                 <a href={resumeData.upwork} target="_blank" rel="noopener noreferrer" className="text-neutral-foreground hover:text-primary focus-visible:text-primary transition-colors" aria-label="Upwork">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
