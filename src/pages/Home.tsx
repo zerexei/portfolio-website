@@ -95,8 +95,6 @@ export const Home: React.FC = () => {
               <Mail size={18} className="mr-1.5" /> Email me
             </a>
           </div>
-          <a className="inline-block text-primary underline" href={`mailto:${resumeData.email}`}>{resumeData.email}</a>
-          <p className="text-sm text-neutral-foreground">Zamboanga City, Philippines · UTC+8 · Remote</p>
         </div>
       </Section>
     </div>
