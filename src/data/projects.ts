@@ -10,7 +10,9 @@ export interface Project {
   description: string;
   tech: string[];
   github?: string;
+  website?: string;
   demo?: string;
+  caseStudySlug?: string;
   hackathon?: string[];
   screenshots?: Screenshot[];
   featuredDetails?: {
@@ -51,7 +53,8 @@ export const projects: Project[] = [
       impact:
         "Supported 10K+ concurrent WebSocket connections, successfully processed 50K+ daily events, and reduced database query latency by ~40% through indexing optimization.",
     },
-    demo: "https://smicos.com",
+    website: "https://smicos.com",
+    caseStudySlug: "solving-out-of-order-webhooks-smicos",
   },
   {
     id: "ad-publish",
