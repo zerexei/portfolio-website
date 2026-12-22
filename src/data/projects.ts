@@ -29,7 +29,7 @@ export const projects: Project[] = [
     group: "professional",
     title: "Smicos",
     description:
-      "I led development of a multi-tenant customer engagement platform connecting 8+ CRM and social platforms in one real-time workspace.",
+      "I led the development of a multi-tenant customer engagement platform that connects 8+ CRM and social platforms in one real-time workspace.",
     tech: [
       "Laravel",
       "Vue.js",
