@@ -147,7 +147,7 @@ export const projects: Project[] = [
     title: "Centro Workspace",
     description:
       "A shared workspace for attendance, project tracking, billing and client access.",
-    tech: ["Laravel", "PostgreSQL", "Vue.js", "Redis", "Stripe API", "Tailwind CSS"],
+    tech: ["Laravel", "PostgreSQL", "Vue.js", "Redis", "Tailwind CSS"],
     screenshots: [
       { thumbnail: "/portfolio/centro/1. OperationsDashboard.png", caption: "Executive Operations & Revenue Dashboard" },
       { thumbnail: "/portfolio/centro/2. AttendanceWidget.png", caption: "Biometric Attendance & Shift Tracking" },
