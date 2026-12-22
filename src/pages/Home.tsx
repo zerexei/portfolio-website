@@ -9,10 +9,31 @@ import { resumeData } from '../data/resume';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Calendar, Mail } from 'lucide-react';
 
-const insights = [
-  { topic: "Backend", title: "Handling delayed and duplicate webhooks", path: "/articles/solving-out-of-order-webhooks-smicos" },
-  { topic: "Databases", title: "Optimizing MySQL indexes for high-traffic queries", path: "/articles/optimizing-mysql-indexing" },
-  { topic: "Architecture", title: "Designing reliable third-party API integrations", path: "/system-design/external-api-integration-layers" },
+const problems = [
+  {
+    title: "Messages arrive twice or out of order",
+    approach: "Filter out duplicates and use timestamps to keep conversations in sequence.",
+    action: "Read case study",
+    path: "/articles/solving-out-of-order-webhooks-smicos",
+  },
+  {
+    title: "Queries slow down as traffic grows",
+    approach: "Find where MySQL scans too many rows and tune indexes for frequent queries.",
+    action: "Read article",
+    path: "/articles/optimizing-mysql-indexing",
+  },
+  {
+    title: "A third-party outage stalls customer requests",
+    approach: "Save pending requests in a queue and retry them when the service recovers.",
+    action: "Explore architecture",
+    path: "/system-design/external-api-integration-layers",
+  },
+  {
+    title: "Two customers book the same slot",
+    approach: "Lock the slot during confirmation so only one booking can go through.",
+    action: "Explore architecture",
+    path: "/system-design/concurrency-safe-booking-locking",
+  },
 ];
 
 export const Home: React.FC = () => {
@@ -29,13 +50,18 @@ export const Home: React.FC = () => {
       <Section id="workflow"><Workflow /></Section>
 
       <Section id="insights" className="border-t border-border">
-        <h2 className="text-3xl font-bold mb-6">Engineering insights</h2>
+        <h2 className="text-3xl font-bold mb-6">Problems I solve</h2>
         <div className="divide-y divide-border border-y border-border">
-          {insights.map(({ topic, title, path }) => (
-            <Link key={path} to={path} className="group grid grid-cols-[1fr_auto] md:grid-cols-[9rem_1fr_auto] items-center gap-2 py-4">
-              <span className="text-sm text-neutral-foreground col-span-2 md:col-span-1">{topic}</span>
-              <span className="font-medium group-hover:text-primary">{title}</span>
-              <ArrowUpRight size={16} className="text-primary" />
+          {problems.map(({ title, approach, action, path }) => (
+            <Link key={path} to={path} className="group grid gap-2 py-5 md:grid-cols-[1fr_auto] md:items-center md:gap-6">
+              <div className="space-y-1">
+                <h3 className="font-semibold">{title}</h3>
+                <p className="text-sm leading-relaxed text-neutral-foreground">{approach}</p>
+              </div>
+              <span className="inline-flex items-center gap-1 text-sm font-semibold text-primary underline-offset-4 group-hover:underline group-focus-visible:underline">
+                {action}
+                <ArrowUpRight size={16} aria-hidden />
+              </span>
             </Link>
           ))}
         </div>
