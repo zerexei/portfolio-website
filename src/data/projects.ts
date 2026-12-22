@@ -59,19 +59,20 @@ export const projects: Project[] = [
     id: "ad-publish",
     group: "independent",
     title: "AD. Publish",
-    subtitle: "Distributed job processing",
+    subtitle: "Social media publishing",
     description:
-      "I added checkpoints so publishing tasks can resume after a worker crashes or an API hits its rate limit.",
+      "Create once. Tailor everywhere. I built AD. Publish so agencies, founders and social media managers can draft one post and adapt it for X, LinkedIn and Facebook.",
     tech: ["Python", "FastAPI", "Redis", "PostgreSQL", "OpenTelemetry", "Grafana", "Traefik", "Docker"],
     github: "https://github.com/adrelle-invent/publish",
     demo: "https://adrelle-invent.github.io/publish",
     featuredDetails: {
+      scale: "One draft · Tailored posts for each platform · Failed posts flagged for review",
       problem:
-        "A crash or an API rate limit can interrupt a publishing job. Restarting from the beginning risks posting the same content twice.",
+        "When a post goes live on one network but fails on another, retrying the whole campaign can create duplicates.",
       approach:
-        "I saved each completed step in PostgreSQL so another worker can resume the job. Retries wait longer after each failure, and repeated failures go to a separate queue for review.",
+        "I built a multi-tenant platform that saves progress at each step so interrupted posts can resume without repeating completed steps.",
       impact:
-        "The failure simulator demonstrates retries, recovery from interrupted work and isolation of failed jobs.",
+        "The demo simulates interruptions and shows which posts retry automatically and which need review.",
     },
   },
   {
