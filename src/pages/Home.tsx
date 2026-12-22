@@ -11,25 +11,25 @@ import { ArrowUpRight, Calendar, Mail } from 'lucide-react';
 
 const problems = [
   {
-    title: "Messages arrive twice or out of order",
+    title: "Duplicate or out-of-order messages",
     approach: "Filter out duplicates and use timestamps to keep conversations in sequence.",
     action: "Read case study",
     path: "/articles/solving-out-of-order-webhooks-smicos",
   },
   {
-    title: "Queries slow down as traffic grows",
+    title: "Pages load slowly as traffic grows",
     approach: "Find where MySQL scans too many rows and tune indexes for frequent queries.",
     action: "Read article",
     path: "/articles/optimizing-mysql-indexing",
   },
   {
-    title: "A third-party outage stalls customer requests",
+    title: "An external service goes down and requests pile up",
     approach: "Save pending requests in a queue and retry them when the service recovers.",
     action: "Explore architecture",
     path: "/system-design/external-api-integration-layers",
   },
   {
-    title: "Two customers book the same slot",
+    title: "Two customers accidentally book the same slot",
     approach: "Lock the slot during confirmation so only one booking can go through.",
     action: "Explore architecture",
     path: "/system-design/concurrency-safe-booking-locking",
@@ -47,7 +47,6 @@ export const Home: React.FC = () => {
 
       <Section id="services"><Services /></Section>
       <Section id="case-studies"><PortfolioHub /></Section>
-      <Section id="workflow"><Workflow /></Section>
 
       <Section id="insights" className="border-t border-border">
         <h2 className="text-3xl font-bold mb-6">Problems I solve</h2>
@@ -71,13 +70,15 @@ export const Home: React.FC = () => {
         </div>
       </Section>
 
+      <Section id="workflow"><Workflow /></Section>
+
       <Section id="contact" className="text-center">
         <div className="max-w-xl mx-auto space-y-8">
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
             Tell me what you’re working on.
           </h2>
           <p className="text-(--neutral-foreground) text-base md:text-lg leading-relaxed">
-            A rough idea is enough to start. Tell me what you want to change, and we can work out a first step together.
+            Have an idea, an existing application, or a problem you need help solving? Let&apos;s figure out the next step together.
           </p>
           <div className="flex flex-wrap justify-center gap-4 pt-4">
             <a

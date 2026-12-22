@@ -13,7 +13,7 @@ export function Services() {
           </Link>
         ))}
       </div>
-      <Link className="button button-secondary" to="/services">All services and starting prices</Link>
+      <Link className="button button-secondary" to="/services">View services &amp; pricing →</Link>
     </div>
   );
 }

@@ -23,14 +23,11 @@ function ProjectRow({ project }: { project: Project }) {
     <article className="grid gap-3 md:grid-cols-[13rem_1fr] py-6">
       <div className="space-y-1">
         <h3 className="text-xl font-bold tracking-tight">{project.title}</h3>
-        {details && (
-          <p className="text-sm text-neutral-foreground">
-            {professional ? "PurpleBug Inc. · 2022–2025" : project.hackathon ? "Hackathon prototype" : "Independent project"}
-          </p>
-        )}
+        {project.subtitle && <p className="text-sm text-neutral-foreground">{project.subtitle}</p>}
       </div>
       <div className="min-w-0 space-y-3">
         <p className="leading-relaxed">{project.description}</p>
+        {details?.scale && <p className="text-sm text-neutral-foreground">{details.scale}</p>}
         <div className="flex flex-wrap gap-x-5 gap-y-2" role="group" aria-label={project.title}>
           {hasDetails && (
             <button type="button" className={actionClass} aria-expanded={expanded} aria-controls={detailsId}
@@ -72,11 +69,23 @@ function ProjectRow({ project }: { project: Project }) {
             {details && (
               <dl className="space-y-2 mt-4 text-sm leading-relaxed">
                 <dt className="font-semibold">Problem</dt>
-                <dd>{details.problem} {details.challenges}</dd>
+                <dd>{details.problem}</dd>
                 <dt className="font-semibold">Approach</dt>
-                <dd>{details.architecture} {details.solutions}</dd>
+                <dd>{details.approach}</dd>
                 <dt className="font-semibold">{professional ? "Production results" : "What the demo shows"}</dt>
                 <dd>{details.impact}</dd>
+                {details.benchmarks && (
+                  <>
+                    <dt className="font-semibold">Local test results</dt>
+                    <dd>
+                      <ul>
+                        {details.benchmarks.map(({ label, result }) => (
+                          <li key={label}><span className="font-medium">{label}</span> · {result}</li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </>
+                )}
               </dl>
             )}
             <p className="text-sm mt-3 text-neutral-foreground">{project.tech.join(" · ")}</p>

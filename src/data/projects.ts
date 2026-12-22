@@ -6,6 +6,7 @@ export interface Screenshot {
 export interface Project {
   id: string;
   title: string;
+  subtitle?: string;
   group: "professional" | "showcase" | "independent" | "prototype" | "tools";
   description: string;
   tech: string[];
@@ -17,10 +18,10 @@ export interface Project {
   screenshots?: Screenshot[];
   featuredDetails?: {
     problem: string;
-    architecture: string;
-    challenges: string;
-    solutions: string;
+    approach: string;
+    scale?: string;
     impact: string;
+    benchmarks?: { label: string; result: string }[];
   };
 }
 
@@ -30,6 +31,7 @@ export const projects: Project[] = [
     id: "smicos",
     group: "professional",
     title: "Smicos",
+    subtitle: "PurpleBug Inc. · 2022–2025",
     description:
       "I led the development of a multi-tenant customer engagement platform that connects 8+ CRM and social platforms in one real-time workspace.",
     tech: [
@@ -42,16 +44,13 @@ export const projects: Project[] = [
       "Docker",
     ],
     featuredDetails: {
+      scale: "10K+ concurrent connections · 50K+ daily events",
       problem:
-        "Support teams needed to manage conversations and tickets across several channels without switching tools.",
-      architecture:
-        "Unified event gateway built with Laravel and Redis queues, using WebSockets for real-time bi-directional agent-to-customer communication.",
-      challenges:
-        "Repeated events and simultaneous booking requests could create conflicting updates.",
-      solutions:
-        "I used queued processing, organization-specific locks and database transactions to coordinate updates.",
+        "Support agents needed one inbox for several channels. Retried messages could create duplicate tickets or overwrite newer updates.",
+      approach:
+        "I used queues to process incoming events, checked for duplicates and used timestamps to keep conversations in order. WebSockets delivered updates to agents in real time.",
       impact:
-        "Supported 10K+ concurrent WebSocket connections, successfully processed 50K+ daily events, and reduced database query latency by ~40% through indexing optimization.",
+        "Optimizing database indexes reduced query latency by about 40%.",
     },
     website: "https://smicos.com",
     caseStudySlug: "solving-out-of-order-webhooks-smicos",
@@ -60,20 +59,17 @@ export const projects: Project[] = [
     id: "ad-publish",
     group: "independent",
     title: "AD. Publish",
+    subtitle: "Distributed job processing",
     description:
-      "I built a background job engine that saves progress so publishing tasks can resume after a worker crashes or an API hits its rate limit.",
+      "I added checkpoints so publishing tasks can resume after a worker crashes or an API hits its rate limit.",
     tech: ["Python", "FastAPI", "Redis", "PostgreSQL", "OpenTelemetry", "Grafana", "Traefik", "Docker"],
     github: "https://github.com/adrelle-invent/publish",
     demo: "https://adrelle-invent.github.io/publish",
     featuredDetails: {
       problem:
-        "Worker crashes, queue redelivery, and downstream 429s cause silent data loss and duplicate posts in distributed publishing pipelines.",
-      architecture:
-        "FastAPI gateway → Redis Streams consumer groups → stateless workers with lease locks, SET NX idempotency, and PostgreSQL step checkpoints. Failed jobs route to isolated DLQs.",
-      challenges:
-        "Five failure modes each needing its own fix: SIGKILL mid-job, redelivery duplication, 429 cascades, partial pipeline crashes, and poison message blocks.",
-      solutions:
-        "Lease + XAUTOCLAIM recovery. Redis SET NX idempotency (24h TTL). PostgreSQL step checkpoints on retry. DLQ isolation with replay. Jittered backoff (1s → 125s) via ZSET.",
+        "A crash or an API rate limit can interrupt a publishing job. Restarting from the beginning risks posting the same content twice.",
+      approach:
+        "I saved each completed step in PostgreSQL so another worker can resume the job. Retries wait longer after each failure, and repeated failures go to a separate queue for review.",
       impact:
         "The failure simulator demonstrates retries, recovery from interrupted work and isolation of failed jobs.",
     },
@@ -82,9 +78,10 @@ export const projects: Project[] = [
     id: "ad-sentry",
     group: "independent",
     title: "AD. Sentry",
+    subtitle: "Observability platform",
     description:
-      "I built a monitoring platform that groups recurring errors into incidents and generates reports without interrupting log collection.",
-    tech: ["React.js", "Python", "FastAPI", "PostgreSQL", "Redis", "ReportLab", "Traefik", "Docker"],
+      "I grouped recurring errors into incidents so teams can spot reliability issues and find past fixes.",
+    tech: ["FastAPI", "Python", "PostgreSQL", "Redis Streams", "pgvector", "React", "TypeScript", "Docker", "k6"],
     github: "https://github.com/adrelle-invent/sentry",
     demo: "https://adrelle-invent.github.io/sentry/",
     screenshots: [
@@ -95,24 +92,24 @@ export const projects: Project[] = [
       { thumbnail: "/portfolio/sentry/8. reports.png", caption: "Executive SLA Audit Reports" },
     ],
     featuredDetails: {
-      problem:
-        "Logs scattered across services, threat severity is guesswork, and SLA reports are built manually after incidents instead of continuously.",
-      architecture:
-        "Decoupled ingestion gateway (FastAPI + Redis + PostgreSQL) feeds an out-of-band Audit Engine that scores threats and compiles PDF SLA reports via ReportLab.",
-      challenges:
-        "Group repeated log entries and generate reports without delaying incoming requests.",
-      solutions:
-        "Redis token-bucket backpressure. MD5 normalization deduplicates logs into issues. Calibrated risk formula (Impact × Likelihood + Log(Freq)) scores 0–10. PDFs compiled off-path.",
-      impact:
-        "The dashboard groups incidents by severity and generates PDF reports for review.",
+      scale: "Local load testing results · Earlier build · 2M events processed at ~4,846 events/sec end to end",
+      problem: "Repeated errors can hide which incidents need attention.",
+      approach: "I grouped related errors and tracked error rates over multiple time windows.",
+      impact: "Teams can review incidents by severity and export PDF reports.",
+      benchmarks: [
+        { label: "Earlier build", result: "7,843 events/sec peak ingestion · 100% persisted" },
+        { label: "Authenticated build", result: "998 events/sec at a 1,000/sec cap · 30,000/30,000 saved" },
+        { label: "Crash recovery", result: "5,000/5,000 events recovered" },
+      ],
     },
   },
   {
     id: "ad-sentinel",
     group: "prototype",
     title: "AD. Sentinel",
+    subtitle: "AI-assisted decision support",
     description:
-      "I prototyped an AI assistant that combines flood risk data with operating procedures and routes draft warnings to a human reviewer.",
+      "My hackathon prototype combines flood risk data with operating procedures and sends draft warnings to a human reviewer.",
     tech: ["Python", "FastAPI", "React.js", "Snowflake", "Celery", "Redis", "WebSockets"],
     github: "https://github.com/adrelle-invent/sentinel",
     screenshots: [
@@ -128,13 +125,9 @@ export const projects: Project[] = [
     ],
     featuredDetails: {
       problem:
-        "Disaster commanders manually collate weather, sensor, and shelter data from separate systems before issuing warnings — delays that cost lives.",
-      architecture:
-        "Snowflake CoCo CLI agent with six skills (flood risk, population impact, alert generation, dispatch). FastAPI + Cortex LLM grounded by RAG over official SOPs. Celery + Redis + WebSockets.",
-      challenges:
-        "Grounding AI directives in real SOPs from scattered telemetry, enforcing hard alert thresholds, with mandatory human approval before any broadcast.",
-      solutions:
-        "The prototype retrieves relevant procedures, queues notification attempts and includes an operator approval step.",
+        "Emergency teams need to compare weather, sensor and shelter data with official procedures before issuing a flood warning.",
+      approach:
+        "The prototype retrieves relevant procedures and drafts a warning using the available data. An operator must approve the warning before it can be sent.",
       impact:
         "The walkthrough demonstrates a risk assessment, human review and an audit trail for a proposed warning.",
     },
