@@ -2,36 +2,42 @@
 id: "ad-sentinel"
 slug: "ad-sentinel"
 title: "AD. Sentinel: Emergency Operations Copilot Prototype"
-description: "A hackathon design for reviewing flood risks, retrieving procedures and coordinating operator-approved warnings."
+description: "How my hackathon prototype uses flood sensor data and operating procedures to automate warnings while reserving resource deployment for commanders."
 category: "AI"
 topic: "Architecture"
 order: 14
 icon: "Activity"
 chart: |
   flowchart TD
-      Sources[Telemetry Sources & Ingress API] -->|Log Event / Job Exec| Gateway[FastAPI Backend Service]
-      
-      Gateway -->|Rate-Limiter & State| Redis[(Redis State & Cache)]
-      Gateway -->|Cortex SOP Search & AI Complete| Snowflake[(Snowflake DB & Cortex AI)]
-      
-      Snowflake -->|Threat Risk & SOP RAG Context| Copilot[AI Copilot & SLA Audit Compiler]
-      Copilot -->|Directives & Alerts| Engine[Multi-Channel Job Execution Engine]
-      
-      Engine --> Dashboard[Live EOC Dashboard & Map]
-
-      classDef default fill:#ffffff,stroke:#000000,stroke-width:1.5px,color:#000000;
-      classDef storage fill:#f4f4f4,stroke:#000000,stroke-width:1.5px,color:#000000;
-
-      class Redis,Snowflake storage;
+      A[1. Ingest weather and sensor data] --> B[2. Assess flood risk]
+      B --> C[3. Identify affected communities]
+      C --> D[4. Generate recommendations]
+      SOP[(Snowflake Cortex Search)] -->|Operating procedures| D
+      D --> E{5. Route by directive type}
+      E -->|Public warnings and staging notices| F[6. Dispatch automatically]
+      E -->|Physical resources| G[Commander review]
+      G -->|Approved| H[6. Dispatch approved directive]
+      F --> I[(Audit timeline)]
+      H --> I
 tradeoffs:
-  - "**Structured Log Aggregation & Threat Scoring:** Implemented structured data ingestion pipelines that aggregate log events to compute dynamic threat risk scores without causing database write saturation."
-  - "**Async Job Execution & State Coordination:** Built a state coordination engine with worker lease management and Redis heartbeat pings to ensure operational correctness under network blips, worker crashes, and rate limits."
-  - "**Out-of-Band AI Copilot & Audit Decoupling:** Decoupled AI Copilot telemetry analysis and PDF SLA audit exports from the ingress path to maintain low API latency during high-throughput log surges."
+  - "Automatic warnings can go out without waiting for a commander. This makes the quality of incoming readings and the choice of trigger thresholds especially important."
+  - "Request locks reject duplicate submissions. Dispatch workers retry failed SMS and email attempts up to three times with increasing delays and jitter."
+  - "The audit timeline records risk assessments, cited procedures, approvals and dispatch jobs. Operators can export a JSON incident report for review."
 ---
 
 import { Mermaid } from "@/components/common/Mermaid";
+
+## How the prototype routes a response
+
+A river or rainfall reading at or above a configured threshold triggers an assessment. The system combines sensor readings with local population data to estimate which communities could be affected. Snowflake Cortex Search retrieves relevant standard operating procedures (SOPs) to guide the AI-generated recommendations.
 
 <div className="card p-6 md:p-8">
   <Mermaid chart={frontmatter.chart} />
 </div>
 
+- **Automatic dispatch** sends public advisories by SMS and email and alerts responders to prepare for deployment.
+- **Commander approval** is required before issuing directives to deploy rescue boats or open evacuation centers.
+
+The MapLibre dashboard shows risk zones, sensors, hospitals and evacuation centers. WebSocket updates let operators follow changing readings and dispatch attempts.
+
+This hackathon prototype demonstrates the workflow. It has not been validated for operational emergency use.

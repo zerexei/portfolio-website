@@ -2,7 +2,7 @@
 id: "ai-disaster-warning-copilot-orchestration"
 slug: "ai-disaster-warning-copilot-orchestration"
 title: "Emergency Operations Copilot — A Hackathon Design Study"
-description: "A companion to the AD. Sentinel prototype exploring telemetry processing, spatial queries and operator review of draft warnings."
+description: "An alternative to AD. Sentinel’s automated warning workflow, exploring spatial analysis and commander review before publication."
 category: "AI"
 topic: "Architecture"
 order: 15
@@ -44,7 +44,9 @@ chart: |
       class PostGIS,HydroDB storage;
 ---
 
-This design study expands on my **AD. Sentinel hackathon prototype**. It explores a possible workflow for reviewing sensor data and drafting warnings. The architecture is illustrative and has not been validated here for emergency use.
+My [AD. Sentinel prototype](/system-design/ad-sentinel) automatically dispatches public warnings and responder staging notices. A commander approves directives involving physical resources.
+
+This companion study explores a different policy that also requires commander approval before publishing warnings. The diagrams below illustrate that proposed workflow.
 
 The design challenge is to combine sensor readings, maps and reports while preserving the source of each observation.
 
@@ -134,18 +136,9 @@ The spatial query returns intersections for the supplied datasets. Results depen
 
 ---
 
-## Mandatory Human-in-the-Loop Verification
+## Reviewing warnings before publication
 
-In life-and-death disaster dispatch, fully autonomous publication is irresponsible.
-
-In this design the pipeline prepares a draft for review.
-
-- Aggregates multi-source telemetry.
-- Validates geospatial perimeters against PostGIS.
-- Drafts Common Alerting Protocol (CAP) compliant public warning text.
-- Formulates multi-channel dissemination formats (SMS broadcasts, social media alerts, siren triggers).
-
-The proposed dashboard shows a draft, its sources and estimated impact for human review. The prototype does not establish operational readiness or real-world delivery outcomes.
+In this alternative design, the dashboard shows commanders the draft warning, its sources and the estimated impact. Reviewing each warning gives them a chance to check conflicting reports, but it can delay publication.
 
 ---
 

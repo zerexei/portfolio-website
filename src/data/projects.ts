@@ -109,8 +109,8 @@ export const projects: Project[] = [
     title: "AD. Sentinel",
     subtitle: "AI-assisted decision support",
     description:
-      "My hackathon prototype combines flood risk data with operating procedures and sends draft warnings to a human reviewer.",
-    tech: ["Python", "FastAPI", "React.js", "Snowflake", "Celery", "Redis", "WebSockets"],
+      "I prototyped a flood response platform that sends warnings automatically and requires commander approval to deploy physical resources.",
+    tech: ["Python", "FastAPI", "React", "TypeScript", "Snowflake Cortex", "Celery", "Redis", "WebSockets", "MapLibre GL"],
     github: "https://github.com/adrelle-invent/sentinel",
     screenshots: [
       { thumbnail: "/portfolio/sentinel/1. app.png", caption: "Emergency Operations Command Console" },
@@ -124,12 +124,13 @@ export const projects: Project[] = [
       "Gen AI Academy APAC Edition",
     ],
     featuredDetails: {
+      scale: "6-stage decision pipeline · AI orchestration · Tiered approvals",
       problem:
-        "Emergency teams need to compare weather, sensor and shelter data with official procedures before issuing a flood warning.",
+        "Emergency teams need to warn residents quickly while coordinating crews, equipment and shelters.",
       approach:
-        "The prototype retrieves relevant procedures and drafts a warning using the available data. An operator must approve the warning before it can be sent.",
+        "I used live sensor readings and relevant standard operating procedures to guide AI-generated recommendations. Dispatch workers check for duplicate requests and retry failed deliveries.",
       impact:
-        "The walkthrough demonstrates a risk assessment, human review and an audit trail for a proposed warning.",
+        "The prototype maps flood risk and records assessments, approvals and dispatches in an audit timeline.",
     },
   },
 
