@@ -1,11 +1,13 @@
+import { ArrowRight } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 import { Section } from "../components/common/Section";
 import { ServiceDrawer } from "../components/services/ServiceDrawer";
 import { families, SERVICES } from "../data/services";
+import { resumeData } from "../data/resume";
 import { projectEmail } from "../utils/brief";
 import { estimate, serviceDetailsParams } from "../utils/estimate";
 import { matchServices } from "../utils/matchServices";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 const filters = [
   ["", "All"],
@@ -24,6 +26,7 @@ const displayOrder = [
 
 export function ServicesPage() {
   const [params, setParams] = useSearchParams();
+  const finder = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState(params.get("q") ?? "");
   const family = filters.find(([key]) => key === params.get("family"))?.[0] ?? "";
   const active = SERVICES.find(s => s.slug === params.get("slug"));
@@ -71,19 +74,28 @@ export function ServicesPage() {
             ))}
           </div>
           <label htmlFor="finder" className="block font-semibold">What would you like to build or improve?</label>
-          <input id="finder" type="search" className="form-input w-full text-base" value={query} maxLength={300}
+          <input ref={finder} id="finder" type="search" className="form-input w-full text-base" value={query} maxLength={300}
             onChange={e => setQuery(e.target.value)} placeholder="Try “client portal” or “AI”" />
-          <p className="text-sm">Search runs in your browser. You can review the details before sending an email.</p>
           {searching && (
-            <div className="flex items-center gap-4">
-              <p role="status">{matches.length} matching {matches.length === 1 ? "service" : "services"}</p>
-              <button className="text-sm font-semibold text-primary" onClick={() => { setQuery(""); change("q"); }}>
-                Clear search
+            <div className={matches.length ? "flex flex-wrap items-center gap-4" : "space-y-2 py-3"}>
+              <p role="status" className={matches.length ? undefined : "font-semibold"}>
+                {matches.length
+                  ? `${matches.length} matching ${matches.length === 1 ? "service" : "services"}`
+                  : "No matching services found"}
+              </p>
+              {!matches.length && <p className="text-sm text-neutral-foreground">Try a different keyword or clear your filters.</p>}
+              <button type="button" className="inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:underline"
+                onClick={() => {
+                  setQuery("");
+                  if (matches.length) change("q");
+                  else setParams({}, { replace: true, preventScrollReset: true });
+                  finder.current?.focus();
+                }}>
+                {matches.length ? "Clear search" : <>Clear filters <ArrowRight size={16} aria-hidden /></>}
               </button>
             </div>
           )}
         </div>
-        {!matches.length && <button className="button button-secondary" onClick={() => { setQuery(""); setParams({}); }}>Show all services</button>}
         <div className="space-y-12">
           {groups.map(({ key, info, items, index }) => (
             <section key={key} aria-labelledby={key} className="space-y-5 border-t border-border pt-6">
@@ -98,23 +110,38 @@ export function ServicesPage() {
               </header>
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {items.map(service => (
-                  <article key={service.slug} className="card flex flex-col gap-3 p-5">
-                    <h3 className="text-lg font-semibold">{service.title}</h3>
-                    <p className="grow text-sm leading-relaxed">{service.problem}</p>
-                    <p className="text-sm font-medium">From {estimate(service).price}{!service.monthly && ` · ${service.turnaround}`}</p>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <button className="button button-secondary" aria-label={`View service details for ${service.title}`}
-                        onClick={() => change("slug", service.slug)}>View service details</button>
-                      <a className="text-primary font-semibold text-sm" aria-label={`Email me about ${service.title}`}
-                        href={projectEmail(service, [], query)}>Email me</a>
-                    </div>
+                  <article key={service.slug}
+                    className="card group relative gap-3 p-5 transition-colors hover:border-primary hover:bg-primary/5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-primary">
+                    <h3 className="text-lg font-semibold">
+                      <button type="button" aria-haspopup="dialog" aria-describedby={`${service.slug}-summary ${service.slug}-pricing`}
+                        className="flex w-full items-start justify-between gap-3 text-left after:absolute after:inset-0 after:cursor-pointer focus-visible:outline-none"
+                        onClick={() => change("slug", service.slug)}>
+                        {service.title}
+                        <ArrowRight size={18} aria-hidden className="mt-1 shrink-0 text-neutral-foreground transition-colors group-hover:text-primary group-focus-within:text-primary" />
+                      </button>
+                    </h3>
+                    <p id={`${service.slug}-summary`} className="grow text-sm leading-relaxed text-neutral-foreground">{service.problem}</p>
+                    <p id={`${service.slug}-pricing`} className="flex flex-wrap items-baseline justify-between gap-2 border-t border-border pt-3 text-sm">
+                      <span className="font-semibold">From {estimate(service).price}</span>
+                      {!service.monthly && <span className="text-neutral-foreground">{service.turnaround}</span>}
+                    </p>
                   </article>
                 ))}
               </div>
             </section>
           ))}
         </div>
-        <a href={projectEmail(undefined, [], query)} className="button button-primary">Discuss a custom project</a>
+        <section className="space-y-4 border-t border-border pt-6">
+          <div className="space-y-2">
+            <h2 className="text-xl md:text-2xl font-bold tracking-tight">Have something else in mind?</h2>
+            <p className="text-neutral-foreground">If your project doesn’t fit these services, let’s figure out the right scope together.</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a href={projectEmail(undefined, [], query)} className="button button-primary">Send inquiry</a>
+            <a className="inline-flex min-h-9 items-center text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:underline"
+              href={resumeData.calendly} target="_blank" rel="noopener noreferrer">Schedule a call</a>
+          </div>
+        </section>
       </div>
       {active && (
         <ServiceDrawer

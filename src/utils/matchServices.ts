@@ -19,7 +19,7 @@ export function matchServices(services: ServiceItem[], query: string) {
   const words = terms(query);
   const scored = services.map(service => {
     const title = terms(service.title);
-    const body = terms(service.problem + " " + service.scope);
+    const body = terms(service.problem + " " + service.scope.join(" "));
     let score = 0;
     for (const word of words) score += title.has(word) ? 3 : body.has(word) ? 2 : 0;
     return { service, score };
