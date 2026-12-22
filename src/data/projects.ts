@@ -61,18 +61,18 @@ export const projects: Project[] = [
     title: "AD. Publish",
     subtitle: "Social media publishing",
     description:
-      "Create once. Tailor everywhere. I built AD. Publish so agencies, founders and social media managers can draft one post and adapt it for X, LinkedIn and Facebook.",
+      "Create once. Tailor everywhere. Agencies, founders and social media managers can adapt one draft for X, LinkedIn and Facebook.",
     tech: ["Python", "FastAPI", "Redis", "PostgreSQL", "OpenTelemetry", "Grafana", "Traefik", "Docker"],
     github: "https://github.com/adrelle-invent/publish",
     demo: "https://adrelle-invent.github.io/publish",
     featuredDetails: {
-      scale: "One draft · Tailored posts for each platform · Failed posts flagged for review",
+      scale: "One draft · Platform-specific posts · Delivery tracking",
       problem:
-        "When a post goes live on one network but fails on another, retrying the whole campaign can create duplicates.",
+        "Teams often rewrite the same post for each network, then check each account separately to see what went live.",
       approach:
-        "I built a multi-tenant platform that saves progress at each step so interrupted posts can resume without repeating completed steps.",
+        "A shared workspace keeps each platform’s version alongside the original draft and tracks delivery separately for each network.",
       impact:
-        "The demo simulates interruptions and shows which posts retry automatically and which need review.",
+        "Teams can see which posts went live, which are retrying automatically and which need review.",
     },
   },
   {
@@ -86,17 +86,17 @@ export const projects: Project[] = [
     github: "https://github.com/adrelle-invent/sentry",
     demo: "https://adrelle-invent.github.io/sentry/",
     screenshots: [
-      { thumbnail: "/portfolio/sentry/4. dashboard.png", caption: "Threat Severity & Uptime Dashboard" },
-      { thumbnail: "/portfolio/sentry/5. log explorer.png", caption: "High-Speed Log Explorer" },
-      { thumbnail: "/portfolio/sentry/6. issues.png", caption: "Fingerprinted Incident Clusters" },
-      { thumbnail: "/portfolio/sentry/7. alerts.png", caption: "Telemetry Alert Rule Triggers" },
-      { thumbnail: "/portfolio/sentry/8. reports.png", caption: "Executive SLA Audit Reports" },
+      { thumbnail: "/portfolio/sentry/4. dashboard.png", caption: "Service dashboard" },
+      { thumbnail: "/portfolio/sentry/5. log explorer.png", caption: "Log explorer" },
+      { thumbnail: "/portfolio/sentry/6. issues.png", caption: "Recurring errors" },
+      { thumbnail: "/portfolio/sentry/7. alerts.png", caption: "Alert rules" },
+      { thumbnail: "/portfolio/sentry/8. reports.png", caption: "Service reports" },
     ],
     featuredDetails: {
       scale: "2M events · ~4.8K events/sec end to end · Earlier local load test",
-      problem: "Error logs alone can’t tell teams how often requests succeed or how quickly they finish.",
-      approach: "The platform tracks request success rates and response times against 30-day service-level objectives (SLOs).",
-      impact: "The console shows which services are using up their error budgets. Services without eligible traffic appear as unknown.",
+      problem: "Error logs alone can’t tell teams how often requests succeed or whether slow responses are affecting users.",
+      approach: "The dashboard compares request success rates and response times with 30-day service-level objectives (SLOs). It groups recurring errors separately.",
+      impact: "Teams can see how much error budget remains, review incident timelines and investigate errors that keep coming back.",
       benchmarks: [
         { label: "Earlier build", result: "7,843 events/sec peak ingestion · 100% persisted" },
         { label: "Authenticated build", result: "998 events/sec at a 1,000/sec cap · 30,000/30,000 saved" },
@@ -110,15 +110,15 @@ export const projects: Project[] = [
     title: "AD. Sentinel",
     subtitle: "AI-assisted decision support",
     description:
-      "This flood response prototype sends warnings automatically. Deploying rescue boats or opening evacuation centers requires commander approval.",
+      "This flood response prototype helps emergency teams identify communities at risk and coordinate warnings, crews and equipment.",
     tech: ["Python", "FastAPI", "React", "TypeScript", "Snowflake Cortex", "Celery", "Redis", "WebSockets", "MapLibre GL"],
     github: "https://github.com/adrelle-invent/sentinel",
     screenshots: [
-      { thumbnail: "/portfolio/sentinel/1. app.png", caption: "Emergency Operations Command Console" },
-      { thumbnail: "/portfolio/sentinel/2. problem - solution.png", caption: "Risk Telemetry & Sensor Models" },
-      { thumbnail: "/portfolio/sentinel/3. flood incident walkthrough.png", caption: "Tactical Response Wizard" },
-      { thumbnail: "/portfolio/sentinel/4. architecture.png", caption: "Audit Pipeline Architecture" },
-      { thumbnail: "/portfolio/sentinel/5. agent skills specifications.png", caption: "Agent Function Calling Specs" },
+      { thumbnail: "/portfolio/sentinel/1. app.png", caption: "Operations console" },
+      { thumbnail: "/portfolio/sentinel/2. problem - solution.png", caption: "Risk indicators" },
+      { thumbnail: "/portfolio/sentinel/3. flood incident walkthrough.png", caption: "Flood response walkthrough" },
+      { thumbnail: "/portfolio/sentinel/4. architecture.png", caption: "System architecture" },
+      { thumbnail: "/portfolio/sentinel/5. agent skills specifications.png", caption: "AI agent skills" },
     ],
     hackathon: [
       "Snowflake CoCo CLI Hackathon 2026",
@@ -127,11 +127,11 @@ export const projects: Project[] = [
     featuredDetails: {
       scale: "6-stage decision pipeline · AI orchestration · Tiered approvals",
       problem:
-        "Emergency teams need to warn residents quickly while coordinating crews, equipment and shelters.",
+        "Responders need to combine weather reports, river readings and local population data before deciding where to act.",
       approach:
-        "The system uses live sensor readings and standard operating procedures to draft recommendations. It checks for duplicate requests and retries failed deliveries.",
+        "The system maps affected areas and uses AI to draft recommendations based on sensor readings and official response procedures.",
       impact:
-        "The prototype maps flood risk and records assessments, approvals and dispatches in an audit timeline.",
+        "Warnings go out automatically. Commanders review and approve resource deployments, and the audit timeline records each decision.",
     },
   },
 
@@ -144,12 +144,12 @@ export const projects: Project[] = [
       "A shared workspace for attendance, project tracking, billing and client access.",
     tech: ["Laravel", "PostgreSQL", "Vue.js", "Redis", "Tailwind CSS"],
     screenshots: [
-      { thumbnail: "/portfolio/centro/1. OperationsDashboard.png", caption: "Executive Operations & Revenue Dashboard" },
-      { thumbnail: "/portfolio/centro/2. AttendanceWidget.png", caption: "Biometric Attendance & Shift Tracking" },
-      { thumbnail: "/portfolio/centro/3. ClientsAndCrmHub.png", caption: "Multi-Tenant CRM & Account Ledger" },
-      { thumbnail: "/portfolio/centro/4. ProjectKanbanBoard.png", caption: "Interactive Sprint Kanban Pipeline" },
-      { thumbnail: "/portfolio/centro/5. InvoiceBuilderModal.png", caption: "Automated Invoice & Billing Engine" },
-      { thumbnail: "/portfolio/centro/6. ClientPortalProjectView.png", caption: "Client Self-Service Project Portal" },
+      { thumbnail: "/portfolio/centro/1. OperationsDashboard.png", caption: "Operations dashboard" },
+      { thumbnail: "/portfolio/centro/2. AttendanceWidget.png", caption: "Attendance and shifts" },
+      { thumbnail: "/portfolio/centro/3. ClientsAndCrmHub.png", caption: "Client management" },
+      { thumbnail: "/portfolio/centro/4. ProjectKanbanBoard.png", caption: "Project board" },
+      { thumbnail: "/portfolio/centro/5. InvoiceBuilderModal.png", caption: "Invoice management" },
+      { thumbnail: "/portfolio/centro/6. ClientPortalProjectView.png", caption: "Client portal" },
     ],
   },
   {
@@ -160,10 +160,10 @@ export const projects: Project[] = [
       "A responsive coffee shop storefront with product options, branch details and an ordering interface.",
     tech: ["React.js", "Tailwind CSS", "TypeScript", "Responsive UI"],
     screenshots: [
-      { thumbnail: "/portfolio/kape-calle/2. hero.png", caption: "Brand Hero & Order Experience" },
-      { thumbnail: "/portfolio/kape-calle/4.1. product-service catalog.png", caption: "Artisan Coffee & Pastry Catalog" },
-      { thumbnail: "/portfolio/kape-calle/6. lead capture - direct order form.png", caption: "Direct Checkout & Order Ingestion" },
-      { thumbnail: "/portfolio/kape-calle/7. location.png", caption: "Store Branch Locator & Transit Info" },
+      { thumbnail: "/portfolio/kape-calle/2. hero.png", caption: "Homepage" },
+      { thumbnail: "/portfolio/kape-calle/4.1. product-service catalog.png", caption: "Product catalog" },
+      { thumbnail: "/portfolio/kape-calle/6. lead capture - direct order form.png", caption: "Order form" },
+      { thumbnail: "/portfolio/kape-calle/7. location.png", caption: "Branch locations" },
     ],
   },
   {

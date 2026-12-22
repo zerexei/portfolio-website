@@ -1,8 +1,8 @@
 ---
 id: "ad-publish"
 slug: "ad-publish"
-title: "AD. Publish: At-Least-Once Task Worker Engine"
-description: "An event-driven task worker engine designed to execute high-reliability publishing workflows with at-least-once delivery guarantees under network instability."
+title: "AD. Publish: Reliable Publishing Across Social Networks"
+description: "How a publishing workflow tracks progress for each network so an interrupted delivery can resume independently."
 category: "Backend"
 topic: "Architecture"
 order: 5
@@ -33,6 +33,12 @@ tradeoffs:
 ---
 
 import { Mermaid } from "@/components/common/Mermaid";
+
+## One draft, separate deliveries
+
+A team adapts a single draft for X, LinkedIn and Facebook. Imagine LinkedIn accepts its version, but another network temporarily limits requests. Retrying the entire campaign could send the LinkedIn post twice.
+
+The delivery engine saves progress at each step. Workers resume interrupted tasks from their last checkpoint and move repeatedly failing jobs into a separate queue for review.
 
 <div className="card p-6 md:p-8">
   <Mermaid chart={frontmatter.chart} />

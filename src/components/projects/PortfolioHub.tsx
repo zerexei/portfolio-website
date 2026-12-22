@@ -72,7 +72,7 @@ function ProjectRow({ project }: { project: Project }) {
                 <dd>{details.problem}</dd>
                 <dt className="font-semibold">Approach</dt>
                 <dd>{details.approach}</dd>
-                <dt className="font-semibold">{professional ? "Production results" : "What the demo shows"}</dt>
+                <dt className="font-semibold">{professional ? "Production results" : "Key capabilities"}</dt>
                 <dd>{details.impact}</dd>
                 {details.benchmarks && (
                   <>

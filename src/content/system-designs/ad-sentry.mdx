@@ -1,39 +1,49 @@
 ---
 id: "ad-sentry"
 slug: "ad-sentry"
-title: "AD. Sentry: High-Throughput Log Ingestion & Threat Telemetry"
-description: "An out-of-band log auditing platform designed to aggregate error logs and compile automated SLA compliance reports without degrading hot paths."
+title: "AD. Sentry: Service Reliability and Event Processing Architecture"
+description: "How a service reliability dashboard tracks request success and latency, detects incidents and groups recurring errors."
 category: "DevOps"
 topic: "Backend"
 order: 7
 icon: "ShieldAlert"
 chart: |
   flowchart TD
-      Apps[App Services] -->|Tenant Logs| Gateway[FastAPI Ingress]
-      Gateway -->|Rate Limit & Validate| Redis[(Redis Cluster)]
-      Gateway -->|Buffer Logs| Queue[Redis Streams / Kafka]
-      
-      Queue -->|Async Consumption| Worker[Processing Workers]
-      Worker -->|Deduplicate| Redis
-      Worker -->|Batch Insert| DB[(PostgreSQL)]
-      Worker -->|Archival Parquet| S3[(S3 Storage)]
-      
-      DB --> Dashboard[React Dashboard & Alerts]
-      S3 --> Reports[PDF Audit Engine]
-
-      classDef default fill:#ffffff,stroke:#000000,stroke-width:1.5px,color:#000000;
-      classDef database fill:#f5f5f5,stroke:#000000,stroke-width:1.5px,color:#000000,stroke-dasharray: 0;
-
-      class Redis,DB,S3 database;
+      Apps[Applications] -->|Request completions and logs| API[FastAPI]
+      API -->|Authorized batches| Queue[(Redis Streams)]
+      Queue --> Consumer[Event consumer]
+      Consumer -->|One transaction| DB[(PostgreSQL events and counters)]
+      DB -->|Completed minutes| Evaluator[Incident evaluator]
+      DB -->|Error and fatal logs| Auditor[Issue auditor]
+      Evaluator -->|Incidents and notification jobs| DB
+      Auditor -->|Recurring issues| DB
+      DB --> Outbox[Outbox worker]
+      Outbox --> Notifications[Inbox and optional providers]
+      DB -->|Reports and history| API
+      API --> Console[React dashboard]
 tradeoffs:
-  - "**Log Signature Deduplication:** Used MD5 pattern signatures to normalize dynamic logs (e.g. stripping specific IDs). This groups identical errors into a single entity, limiting repeated inserts during outage cascades."
-  - "**Backpressure Enforcement:** The API gateway uses a Redis-backed token bucket rate-limiter. If log volume exceeds thresholds, it rejects logs with `HTTP 429` (Too Many Requests) to safeguard database storage."
-  - "**Out-of-Band Compilers:** SLA analytical reports (PDF compilation) are decoupled from the ingest path entirely. Report generation executes asynchronously to avoid CPU starvation on the web server."
+  - "The API returns HTTP 202 when Redis accepts a batch. A consumer acknowledges it after PostgreSQL commits. A worker can reclaim pending entries after a crash, but losing queued data before commit can still lose events."
+  - "The evaluator waits for older queued events before assessing a minute. This reduces false alarms from incomplete counts, though a shared backlog can delay incident detection across workspaces."
+  - "The dashboard measures requests that applications report. If telemetry stops entirely, an independent availability check is needed to detect an outage."
 ---
 
 import { Mermaid } from "@/components/common/Mermaid";
+
+## Why successful requests matter
+
+A service can return successful responses and still be too slow. Applications send completed requests alongside logs so the dashboard can measure both success and latency. The default objectives over 30 days are **99.9% request success** and **95% of eligible requests within 500 ms**.
+
+The report counts 2xx, 3xx and 5xx responses and tracks 4xx responses separately. With no eligible traffic, the dashboard shows an unknown state.
 
 <div className="card p-6 md:p-8">
   <Mermaid chart={frontmatter.chart} />
 </div>
 
+## When a slowdown becomes an incident
+
+An error budget is the number of requests that can miss an objective while the service still meets its target. At 99.9% success, 10,000 eligible requests allow 10 failures. The evaluator checks how quickly the service is spending that allowance over two time windows.
+
+- **Warning** requires at least 6 times the allowed rate over both 30 minutes and 6 hours.
+- **Critical** requires at least 14.4 times the allowed rate over both 5 minutes and 1 hour.
+
+The evaluator checks completed minutes and requires enough recent traffic to open an incident. A separate worker groups errors by service and fingerprint. This lets teams investigate a recurring error across several incidents or spot a latency incident even when no errors were logged.
