@@ -1,8 +1,11 @@
+import { linkUnderline } from "@/components/common/linkStyles";
 import { Download, Github, Globe, Linkedin, Mail, MapPin, PenLine, Phone } from "lucide-react";
 import { Section } from "../components/common/Section";
 import { About } from "../components/layout/About";
 import { TechStack } from "../components/layout/TechStack";
 import { resumeData } from "../data/resume";
+
+const contactLink = `inline-flex items-center gap-2 hover:text-primary focus-visible:text-primary print:inline ${linkUnderline}`;
 
 const profiles = [
   { icon: Globe, label: "Portfolio", url: resumeData.website },
@@ -31,11 +34,11 @@ export function ResumePage() {
             <p className="flex flex-wrap gap-x-5 gap-y-2 print:block">
               <span className="inline-flex items-center gap-2 print:inline"><MapPin size={15} className="print:hidden" />{resumeData.location}</span>
               <span className="hidden print:inline"> | </span>
-              <a className="inline-flex items-center gap-2 hover:text-primary print:inline" href={`mailto:${resumeData.email}`}>
+              <a className={contactLink} href={`mailto:${resumeData.email}`}>
                 <Mail size={15} className="print:hidden" />{resumeData.email}
               </a>
               <span className="hidden print:inline"> | </span>
-              <a className="inline-flex items-center gap-2 hover:text-primary print:inline" href={`tel:${resumeData.phone.replace(/[ -]/g, "")}`}>
+              <a className={contactLink} href={`tel:${resumeData.phone.replace(/[ -]/g, "")}`}>
                 <Phone size={15} className="print:hidden" />{resumeData.phone}
               </a>
             </p>
@@ -43,7 +46,7 @@ export function ResumePage() {
               {profiles.map(({ icon: Icon, label, url }, index) => (
                 <span key={url}>
                   {index > 0 && <span className="hidden print:inline"> | </span>}
-                  <a href={url} className="inline-flex items-center gap-2 hover:text-primary print:inline">
+                  <a href={url} className={contactLink}>
                     <Icon size={15} className="print:hidden" />
                     <span className="print:hidden">{label}</span>
                     <span className="hidden print:inline">{url.replace("https://", "")}</span>

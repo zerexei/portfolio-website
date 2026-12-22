@@ -1,3 +1,4 @@
+import { actionLink } from "@/components/common/linkStyles";
 import { resumeData } from "../../data/resume";
 import { projectEmail } from "../../utils/brief";
 
@@ -16,7 +17,7 @@ export function Hero() {
         <div className="flex flex-wrap gap-3 items-center justify-center md:justify-start">
           <a href="#contact" className="button button-primary">Discuss your project</a>
           <a href="#case-studies" className="button button-secondary">View my work</a>
-          <a href={projectEmail()} className="text-primary font-semibold text-sm underline-offset-4 hover:underline focus-visible:underline">Email me</a>
+          <a href={projectEmail()} className={actionLink}>Email me</a>
         </div>
       </div>
       <img src="https://github.com/zerexei.png" alt="" width="224" height="224"

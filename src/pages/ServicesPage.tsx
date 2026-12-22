@@ -1,3 +1,4 @@
+import { actionLink } from "@/components/common/linkStyles";
 import { ArrowRight } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 import { Section } from "../components/common/Section";
@@ -97,7 +98,7 @@ export function ServicesPage() {
                   : "No matching services found"}
               </p>
               {!matches.length && <p className="text-sm text-neutral-foreground">Try a different keyword or clear your filters.</p>}
-              <button type="button" className="inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:underline"
+              <button type="button" className={`${actionLink} cursor-pointer`}
                 onClick={() => {
                   updateQuery("");
                   if (matches.length) change("q");
@@ -151,7 +152,7 @@ export function ServicesPage() {
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <a href={projectEmail(undefined, [], query)} className="button button-primary">Send inquiry</a>
-            <a className="inline-flex min-h-9 items-center text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:underline"
+            <a className={`${actionLink} min-h-9`}
               href={resumeData.calendly} target="_blank" rel="noopener noreferrer">Schedule a call</a>
           </div>
         </section>

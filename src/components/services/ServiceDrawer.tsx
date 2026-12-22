@@ -1,3 +1,4 @@
+import { actionLink } from "@/components/common/linkStyles";
 import { Link } from "react-router-dom";
 import { Dialog } from "../common/Dialog";
 import { resumeData } from "../../data/resume";
@@ -80,7 +81,7 @@ export function ServiceDrawer({ service, onClose, query, selected, onSelectionCh
         )}
 
         {service.example && (
-          <Link to={service.example} className="inline-flex items-center gap-1 text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:underline">
+          <Link to={service.example} className={actionLink}>
             View related work <ArrowRight size={16} aria-hidden />
           </Link>
         )}
@@ -97,7 +98,7 @@ export function ServiceDrawer({ service, onClose, query, selected, onSelectionCh
         )}
         <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
           <a className="button button-primary grow" href={projectEmail(service, selected, query)}>Send inquiry</a>
-          <a className="inline-flex min-h-9 items-center text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:underline"
+          <a className={`${actionLink} min-h-9`}
             href={resumeData.calendly} target="_blank" rel="noopener noreferrer">Schedule a call</a>
         </div>
       </div>

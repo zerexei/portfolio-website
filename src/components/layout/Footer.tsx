@@ -1,3 +1,4 @@
+import { actionLink } from "@/components/common/linkStyles";
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { resumeData } from '../../data/resume';
@@ -6,7 +7,7 @@ import routes from '@/routes';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="w-full border-t border-border bg-card py-12 md:py-16 [&_a]:rounded-sm [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-primary">
+    <footer className="w-full border-t border-border bg-card py-12 md:py-16 [&_a]:rounded-sm">
       <div className="max-w-5xl mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
           <div className="space-y-3">
@@ -19,7 +20,7 @@ export const Footer: React.FC = () => {
             <div className="pt-1">
               <Link
                 to={routes.resume.path}
-                className="text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:underline inline-flex items-center gap-1"
+                className={actionLink}
               >
                 View resume <ArrowRight size={16} aria-hidden />
               </Link>

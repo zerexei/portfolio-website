@@ -52,6 +52,13 @@ export const Header: React.FC = () => {
     { name: routes.resume.title, path: routes.resume.path },
   ];
 
+  function currentDestination(path: string) {
+    const { pathname, hash } = location;
+    if (path === pathname) return "page";
+    if (path === pathname + hash || pathname.startsWith(path + "/")) return "location";
+    return undefined;
+  }
+
   const calendlyUrl = resumeData.calendly;
 
   return (
@@ -71,19 +78,15 @@ export const Header: React.FC = () => {
         {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-7">
           {navLinks.map((link) => {
-            const isActive =
-              location.pathname === link.path ||
-              (link.path.startsWith("/#") &&
-                location.pathname === "/" &&
-                location.hash === link.path.substring(1));
+            const current = currentDestination(link.path);
             return (
               <Link
                 key={link.path}
                 to={link.path}
-                aria-current={isActive ? "page" : undefined}
+                aria-current={current}
                 className={cn(
-                  "text-sm font-medium transition-colors hover:text-foreground",
-                  isActive ? "text-primary" : "text-(--neutral-foreground)",
+                  "text-sm font-medium transition-colors",
+                  current ? "text-primary" : "text-neutral-foreground hover:text-foreground",
                 )}
               >
                 {link.name}
@@ -99,7 +102,7 @@ export const Header: React.FC = () => {
               title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
               aria-label="Toggle color theme"
             >
-              {theme === "dark" ? <Moon size={18} /> : <Sun size={18} />}
+              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
             </button>
             <a
               href={calendlyUrl}
@@ -113,14 +116,14 @@ export const Header: React.FC = () => {
               href={resumeData.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-(--neutral-foreground) hover:text-foreground transition-colors"
+              className="text-neutral-foreground hover:text-primary focus-visible:text-primary transition-colors"
               aria-label="GitHub"
             >
               <Github size={18} />
             </a>
             <a
               href={`mailto:${resumeData.email}`}
-              className="text-(--neutral-foreground) hover:text-foreground transition-colors"
+              className="text-neutral-foreground hover:text-primary focus-visible:text-primary transition-colors"
               aria-label="Email"
             >
               <Mail size={18} />
@@ -150,23 +153,19 @@ export const Header: React.FC = () => {
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <div className="lg:hidden absolute top-full left-0 right-0 bg-card border-b border-border p-6">
-          <nav id="mobile-menu" className="flex flex-col gap-5 max-h-[70dvh] overflow-y-auto">
+          <nav id="mobile-menu" className="-m-2 p-2 flex flex-col gap-5 max-h-[70dvh] overflow-y-auto">
             <a href={calendlyUrl} target="_blank" rel="noopener noreferrer" className="button button-primary">Schedule a call</a>
             <a className="underline-offset-4 hover:underline focus-visible:underline" href={`mailto:${resumeData.email}`}>{resumeData.email}</a>
             {navLinks.map((link) => {
-              const isActive =
-                location.pathname === link.path ||
-                (link.path.startsWith("/#") &&
-                  location.pathname === "/" &&
-                  location.hash === link.path.substring(1));
+              const current = currentDestination(link.path);
               return (
                 <Link
                   key={link.path}
                   to={link.path}
-                  aria-current={isActive ? "page" : undefined}
+                  aria-current={current}
                   className={cn(
                     "text-lg font-medium",
-                    isActive ? "text-primary" : "text-(--neutral-foreground)",
+                    current ? "text-primary" : "text-neutral-foreground hover:text-foreground",
                   )}
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
@@ -180,7 +179,7 @@ export const Header: React.FC = () => {
                   href={resumeData.upwork}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-(--neutral-foreground) hover:text-foreground transition-colors"
+                  className="text-neutral-foreground hover:text-primary focus-visible:text-primary transition-colors"
                   aria-label="Upwork"
                 >
                   <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
@@ -192,14 +191,14 @@ export const Header: React.FC = () => {
                 href={resumeData.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-(--neutral-foreground) hover:text-foreground transition-colors"
+                className="text-neutral-foreground hover:text-primary focus-visible:text-primary transition-colors"
                 aria-label="GitHub"
               >
                 <Github size={20} />
               </a>
               <a
                 href={`mailto:${resumeData.email}`}
-                className="text-(--neutral-foreground) hover:text-foreground transition-colors"
+                className="text-neutral-foreground hover:text-primary focus-visible:text-primary transition-colors"
                 aria-label="Email"
               >
                 <Mail size={20} />

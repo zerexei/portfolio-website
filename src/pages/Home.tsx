@@ -1,3 +1,4 @@
+import { actionLink } from "@/components/common/linkStyles";
 import React from 'react';
 import { Hero } from '../components/layout/Hero';
 import { TechnologyStrip } from '../components/layout/TechnologyStrip';
@@ -66,8 +67,8 @@ export const Home: React.FC = () => {
           ))}
         </div>
         <div className="flex flex-wrap gap-5 mt-5 text-sm font-semibold text-primary">
-          <Link to="/articles" className="inline-flex items-center gap-1 underline-offset-4 hover:underline focus-visible:underline">All articles <ArrowRight size={16} aria-hidden /></Link>
-          <Link to="/system-design" className="inline-flex items-center gap-1 underline-offset-4 hover:underline focus-visible:underline">All system designs <ArrowRight size={16} aria-hidden /></Link>
+          <Link to="/articles" className={actionLink}>All articles <ArrowRight size={16} aria-hidden /></Link>
+          <Link to="/system-design" className={actionLink}>All system designs <ArrowRight size={16} aria-hidden /></Link>
         </div>
       </Section>
 
