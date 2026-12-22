@@ -65,8 +65,8 @@ export const Home: React.FC = () => {
           ))}
         </div>
         <div className="flex flex-wrap gap-5 mt-5 text-sm font-semibold text-primary">
-          <Link to="/articles">All articles →</Link>
-          <Link to="/system-design">All system designs →</Link>
+          <Link to="/articles" className="underline-offset-4 hover:underline focus-visible:underline">All articles →</Link>
+          <Link to="/system-design" className="underline-offset-4 hover:underline focus-visible:underline">All system designs →</Link>
         </div>
       </Section>
 
