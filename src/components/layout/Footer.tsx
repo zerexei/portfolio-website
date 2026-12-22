@@ -1,14 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { resumeData } from '../../data/resume';
-import { Github, Linkedin, Mail, Calendar, FileText } from 'lucide-react';
+import { Github, Linkedin, Mail, Calendar, ArrowRight } from 'lucide-react';
 import routes from '@/routes';
 
 export const Footer: React.FC = () => {
   const calendlyUrl = resumeData.calendly;
 
   return (
-    <footer className="w-full bg-card py-12 md:py-16">
+    <footer className="w-full border-t border-border bg-card py-12 md:py-16">
       <div className="max-w-5xl mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
           <div className="space-y-3">
@@ -21,9 +21,9 @@ export const Footer: React.FC = () => {
             <div className="pt-1">
               <Link
                 to={routes.resume.path}
-                className="text-xs font-mono text-primary hover:underline inline-flex items-center gap-1"
+                className="text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:underline inline-flex items-center gap-1"
               >
-                <FileText size={13} /> View Full Resume & Career History →
+                View resume <ArrowRight size={16} aria-hidden />
               </Link>
             </div>
           </div>
@@ -34,7 +34,7 @@ export const Footer: React.FC = () => {
                 href={calendlyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[var(--neutral-foreground)] hover:text-foreground transition-colors flex items-center gap-1 text-xs font-mono"
+                className="text-primary flex items-center gap-1 text-sm underline-offset-4 hover:underline focus-visible:underline"
               >
                 <Calendar size={18} /> Schedule a call
               </a>

@@ -92,7 +92,7 @@ export const projects: Project[] = [
       { thumbnail: "/portfolio/sentry/8. reports.png", caption: "Executive SLA Audit Reports" },
     ],
     featuredDetails: {
-      scale: "Local load testing results · Earlier build · 2M events processed at ~4,846 events/sec end to end",
+      scale: "2M events · ~4.8K events/sec end to end · Earlier local load test",
       problem: "Repeated errors can hide which incidents need attention.",
       approach: "I grouped related errors and tracked error rates over multiple time windows.",
       impact: "Teams can review incidents by severity and export PDF reports.",

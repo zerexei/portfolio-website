@@ -151,8 +151,8 @@ export const Header: React.FC = () => {
       {isMobileMenuOpen && (
         <div className="lg:hidden absolute top-full left-0 right-0 bg-card border-b border-border p-6">
           <nav id="mobile-menu" className="flex flex-col gap-5 max-h-[70dvh] overflow-y-auto">
-            <a href={calendlyUrl} className="button button-primary">Schedule a call</a>
-            <a href={`mailto:${resumeData.email}`}>{resumeData.email}</a>
+            <a href={calendlyUrl} target="_blank" rel="noopener noreferrer" className="button button-primary">Schedule a call</a>
+            <a className="underline-offset-4 hover:underline focus-visible:underline" href={`mailto:${resumeData.email}`}>{resumeData.email}</a>
             {navLinks.map((link) => {
               const isActive =
                 location.pathname === link.path ||
@@ -193,12 +193,14 @@ export const Header: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-(--neutral-foreground) hover:text-foreground transition-colors"
+                aria-label="GitHub"
               >
                 <Github size={20} />
               </a>
               <a
                 href={`mailto:${resumeData.email}`}
                 className="text-(--neutral-foreground) hover:text-foreground transition-colors"
+                aria-label="Email"
               >
                 <Mail size={20} />
               </a>

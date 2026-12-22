@@ -10,7 +10,7 @@ const isAdditionalProject = (project: Project) => project.group === "showcase" |
 const visibleProjects = projects.filter(project => !isAdditionalProject(project));
 const more = projects.filter(isAdditionalProject);
 
-const actionClass = "inline-flex items-center gap-1.5 cursor-pointer text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:underline";
+const actionClass = "inline-flex min-h-9 md:min-h-6 items-center gap-1.5 cursor-pointer text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:underline";
 
 function ProjectRow({ project }: { project: Project }) {
   const [expanded, setExpanded] = useState(false);
@@ -99,12 +99,15 @@ function ProjectRow({ project }: { project: Project }) {
 export function PortfolioHub() {
   return (
     <div className="space-y-6">
-      <h2 className="text-3xl font-bold">Projects</h2>
+      <h2 className="text-3xl font-bold">My work</h2>
       <div className="border-y border-border divide-y divide-border">
         {visibleProjects.map(project => <ProjectRow key={project.id} project={project} />)}
       </div>
-      <details>
-        <summary className="cursor-pointer font-semibold text-primary">More projects and open source ({more.length})</summary>
+      <details className="group">
+        <summary className="flex w-fit min-h-9 items-center gap-1.5 cursor-pointer list-none rounded-sm font-semibold text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
+          <ChevronDown size={16} className="shrink-0 group-open:rotate-180" aria-hidden />
+          More projects and open source ({more.length})
+        </summary>
         <div className="divide-y divide-border">
           {more.map(project => <ProjectRow key={project.id} project={project} />)}
         </div>

@@ -6,7 +6,7 @@ import { Workflow } from '../components/layout/Workflow';
 import { Section } from '../components/common/Section';
 import { resumeData } from '../data/resume';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Calendar } from 'lucide-react';
+import { ArrowRight, Calendar } from 'lucide-react';
 
 const problems = [
   {
@@ -40,14 +40,14 @@ export const Home: React.FC = () => {
 
   return (
     <div className="flex flex-col [&>section:nth-of-type(odd)]:bg-card [&>section:nth-of-type(even)]:bg-background">
-      <Section id="hero" className="border-b border-border">
+      <Section id="hero">
         <Hero />
       </Section>
 
       <Section id="services"><Services /></Section>
       <Section id="case-studies"><PortfolioHub /></Section>
 
-      <Section id="insights" className="border-t border-border">
+      <Section id="insights">
         <h2 className="text-3xl font-bold mb-6">Problems I solve</h2>
         <div className="divide-y divide-border border-y border-border">
           {problems.map(({ title, approach, action, path }) => (
@@ -58,35 +58,35 @@ export const Home: React.FC = () => {
               </div>
               <span className="inline-flex items-center gap-1 text-sm font-semibold text-primary underline-offset-4 group-hover:underline group-focus-visible:underline">
                 {action}
-                <ArrowUpRight size={16} aria-hidden />
+                <ArrowRight size={16} aria-hidden />
               </span>
             </Link>
           ))}
         </div>
         <div className="flex flex-wrap gap-5 mt-5 text-sm font-semibold text-primary">
-          <Link to="/articles" className="underline-offset-4 hover:underline focus-visible:underline">All articles →</Link>
-          <Link to="/system-design" className="underline-offset-4 hover:underline focus-visible:underline">All system designs →</Link>
+          <Link to="/articles" className="inline-flex items-center gap-1 underline-offset-4 hover:underline focus-visible:underline">All articles <ArrowRight size={16} aria-hidden /></Link>
+          <Link to="/system-design" className="inline-flex items-center gap-1 underline-offset-4 hover:underline focus-visible:underline">All system designs <ArrowRight size={16} aria-hidden /></Link>
         </div>
       </Section>
 
       <Section id="workflow"><Workflow /></Section>
 
       <Section id="contact" className="text-center">
-        <div className="max-w-xl mx-auto space-y-8">
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
+        <div className="max-w-xl mx-auto space-y-6">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
             Tell me what you’re working on.
           </h2>
           <p className="text-(--neutral-foreground) text-base md:text-lg leading-relaxed">
             Have an idea, an existing application, or a problem you need help solving? Let&apos;s figure out the next step together.
           </p>
-          <div className="flex justify-center pt-4">
+          <div className="flex justify-center">
             <a
               href={calendlyUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="button button-primary button-lg"
             >
-              <Calendar size={18} className="mr-1.5" /> Schedule a call
+              <Calendar size={18} aria-hidden /> Schedule a call
             </a>
           </div>
         </div>

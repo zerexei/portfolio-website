@@ -11,9 +11,9 @@ export function Workflow() {
     <div className="space-y-6">
       <h2 className="text-3xl font-bold">How I work</h2>
       <p>You work directly with me, whether I’m building a product from scratch or joining your existing development team.</p>
-      <ol className="divide-y divide-border">
+      <ol className="border-y border-border divide-y divide-border">
         {steps.map(([title, detail], i) => (
-          <li key={title} className="grid md:grid-cols-3 gap-2 py-4">
+          <li key={title} className="grid md:grid-cols-3 gap-2 py-5">
             <h3 className="font-semibold"><span className="font-mono text-primary mr-3">0{i+1}</span>{title}</h3>
             <p className="md:col-span-2">{detail}</p>
           </li>
