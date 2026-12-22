@@ -33,7 +33,7 @@ export const projects: Project[] = [
     title: "Smicos",
     subtitle: "PurpleBug Inc. · 2022–2025",
     description:
-      "I led the development of a multi-tenant customer engagement platform that connects 8+ CRM and social platforms in one real-time workspace.",
+      "I led the development of a customer engagement platform that brings fragmented conversations from 8+ CRM and social platforms into one workspace, helping teams manage leads and follow up consistently.",
     tech: [
       "Laravel",
       "Vue.js",
@@ -44,9 +44,9 @@ export const projects: Project[] = [
       "Docker",
     ],
     featuredDetails: {
-      scale: "10K+ concurrent connections · 50K+ daily events",
+      scale: "Omnichannel inbox · Unified lead management · 10K+ concurrent connections · 50K+ daily events",
       problem:
-        "Support agents needed one inbox for several channels. Retried messages could create duplicate tickets or overwrite newer updates.",
+        "When lead conversations were scattered across channels, agents struggled to see who had already replied and which leads still needed follow-up.",
       approach:
         "I used queues to process incoming events, checked for duplicates and used timestamps to keep conversations in order. WebSockets delivered updates to agents in real time.",
       impact:
@@ -79,9 +79,9 @@ export const projects: Project[] = [
     id: "ad-sentry",
     group: "independent",
     title: "AD. Sentry",
-    subtitle: "Observability platform",
+    subtitle: "Service reliability dashboard",
     description:
-      "I grouped recurring errors into incidents so teams can spot reliability issues and find past fixes.",
+      "Engineering teams can see which services risk missing reliability targets, when incidents began and which errors keep recurring.",
     tech: ["FastAPI", "Python", "PostgreSQL", "Redis Streams", "pgvector", "React", "TypeScript", "Docker", "k6"],
     github: "https://github.com/adrelle-invent/sentry",
     demo: "https://adrelle-invent.github.io/sentry/",
@@ -94,9 +94,9 @@ export const projects: Project[] = [
     ],
     featuredDetails: {
       scale: "2M events · ~4.8K events/sec end to end · Earlier local load test",
-      problem: "Repeated errors can hide which incidents need attention.",
-      approach: "I grouped related errors and tracked error rates over multiple time windows.",
-      impact: "Teams can review incidents by severity and export PDF reports.",
+      problem: "Error logs alone can’t tell teams how often requests succeed or how quickly they finish.",
+      approach: "This learning project tracks request success rates and response times against 30-day targets.",
+      impact: "The console shows which services are using up their error budgets. Services without eligible traffic appear as unknown.",
       benchmarks: [
         { label: "Earlier build", result: "7,843 events/sec peak ingestion · 100% persisted" },
         { label: "Authenticated build", result: "998 events/sec at a 1,000/sec cap · 30,000/30,000 saved" },
@@ -110,7 +110,7 @@ export const projects: Project[] = [
     title: "AD. Sentinel",
     subtitle: "AI-assisted decision support",
     description:
-      "I prototyped a flood response platform that sends warnings automatically and requires commander approval to deploy physical resources.",
+      "This flood response prototype sends warnings automatically. Deploying rescue boats or opening evacuation centers requires commander approval.",
     tech: ["Python", "FastAPI", "React", "TypeScript", "Snowflake Cortex", "Celery", "Redis", "WebSockets", "MapLibre GL"],
     github: "https://github.com/adrelle-invent/sentinel",
     screenshots: [
@@ -129,7 +129,7 @@ export const projects: Project[] = [
       problem:
         "Emergency teams need to warn residents quickly while coordinating crews, equipment and shelters.",
       approach:
-        "I used live sensor readings and relevant standard operating procedures to guide AI-generated recommendations. Dispatch workers check for duplicate requests and retry failed deliveries.",
+        "The system uses live sensor readings and standard operating procedures to draft recommendations. It checks for duplicate requests and retries failed deliveries.",
       impact:
         "The prototype maps flood risk and records assessments, approvals and dispatches in an audit timeline.",
     },
