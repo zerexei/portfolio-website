@@ -1,5 +1,6 @@
 import React from 'react';
 import { Hero } from '../components/layout/Hero';
+import { TechnologyStrip } from '../components/layout/TechnologyStrip';
 import { PortfolioHub } from '../components/projects/PortfolioHub';
 import { Services } from '../components/layout/Services';
 import { Workflow } from '../components/layout/Workflow';
@@ -42,6 +43,7 @@ export const Home: React.FC = () => {
     <div className="flex flex-col [&>section:nth-of-type(odd)]:bg-card [&>section:nth-of-type(even)]:bg-background">
       <Section id="hero">
         <Hero />
+        <TechnologyStrip />
       </Section>
 
       <Section id="services"><Services /></Section>
