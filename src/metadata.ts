@@ -8,23 +8,23 @@ export interface PageInfo {
 
 export const pages: Record<string, PageInfo> = {
   "/": {
-    title: "Angelo Arcillas | Freelance Software Engineer",
-    description: "Freelance software engineer in the Philippines building SaaS products, web applications, API integrations and real-time systems.",
+    title: "Angelo Arcillas | Software Engineer",
+    description: "Software engineer in the Philippines building SaaS products, web applications, API integrations and real-time & event driven architecture.",
   },
   "/services": {
-    title: "Freelance Software Development Services | Angelo Arcillas",
+    title: "Software Development Services | Angelo Arcillas",
     description: "Explore starting prices for web development, API integrations, workflow automation, performance improvements and application support.",
   },
   "/resume": {
-    title: "Angelo Dave F. Arcillas | Software Engineer Resume",
+    title: "Resume | Angelo Dave F. Arcillas",
     description: "Review my engineering experience, technical skills and work on production SaaS applications. Download my resume as a PDF.",
   },
   "/articles": {
-    title: "Software Engineering Articles | Angelo Arcillas",
+    title: "Articles | Angelo Arcillas",
     description: "Practical notes on SaaS development, database performance, WebSockets, API integrations and production reliability.",
   },
   "/system-design": {
-    title: "Software Architecture & System Design | Angelo Arcillas",
+    title: "System Design | Angelo Arcillas",
     description: "Explore architecture diagrams, engineering decisions and trade-offs for real-time, multi-tenant and event-driven software.",
   },
 };
@@ -32,7 +32,7 @@ export const pages: Record<string, PageInfo> = {
 export function metadata(path: string, page?: PageInfo) {
   const url = resumeData.website + path;
   const title = page?.title ?? "Page not found | Angelo Arcillas";
-  const description = page?.description ?? "The requested portfolio page could not be found.";
+  const description = page?.description ?? "The requested page could not be found.";
   const person = {
     "@type": "Person", name: resumeData.name, url: resumeData.website,
     jobTitle: "Product Engineer", sameAs: [resumeData.github, resumeData.linkedin],
