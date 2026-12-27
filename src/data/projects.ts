@@ -64,7 +64,7 @@ export const projects: Project[] = [
       "Create once. Tailor everywhere. Agencies, founders and social media managers can adapt one draft for X, LinkedIn and Facebook.",
     tech: ["Python", "FastAPI", "Redis", "PostgreSQL", "OpenTelemetry", "Grafana", "Traefik", "Docker"],
     github: "https://github.com/adrelle-invent/publish",
-    demo: "https://adrelle-invent.github.io/publish",
+    demo: "https://adrelle-publish.web.app",
     featuredDetails: {
       scale: "One draft · Platform-specific posts · Delivery tracking",
       problem:
@@ -84,7 +84,7 @@ export const projects: Project[] = [
       "Engineering teams can see which services risk missing reliability targets, when incidents began and which errors keep recurring.",
     tech: ["FastAPI", "Python", "PostgreSQL", "Redis Streams", "pgvector", "React", "TypeScript", "Docker", "k6"],
     github: "https://github.com/adrelle-invent/sentry",
-    demo: "https://adrelle-invent.github.io/sentry/",
+    demo: "https://adrelle-sentry.web.app",
     screenshots: [
       { thumbnail: "/portfolio/sentry/4. dashboard.png", caption: "Service dashboard" },
       { thumbnail: "/portfolio/sentry/5. log explorer.png", caption: "Log explorer" },
@@ -113,6 +113,7 @@ export const projects: Project[] = [
       "This flood response prototype helps emergency teams identify communities at risk and coordinate warnings, crews and equipment.",
     tech: ["Python", "FastAPI", "React", "TypeScript", "Snowflake Cortex", "Celery", "Redis", "WebSockets", "MapLibre GL"],
     github: "https://github.com/adrelle-invent/sentinel",
+    demo: "https://adrelle-sentinel.web.app",
     screenshots: [
       { thumbnail: "/portfolio/sentinel/1. app.png", caption: "Operations console" },
       { thumbnail: "/portfolio/sentinel/2. problem - solution.png", caption: "Risk indicators" },
