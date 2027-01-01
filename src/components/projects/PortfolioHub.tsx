@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { actionLink } from "@/components/common/linkStyles";
 import { projects } from "@/data/projects";
+import { Gallery } from "./Gallery";
 import { ProjectActions } from "./ProjectActions";
 import routes from "@/routes";
 
@@ -18,8 +19,8 @@ export function PortfolioHub() {
         {projects.map(project => project.preview && (
           <article key={project.id} id={project.id}
             className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-3 py-5 sm:gap-x-6 sm:gap-y-1 sm:py-6">
-            <img src={project.preview.image} alt="" width={340} height={212} loading="lazy"
-              className="w-20 rounded-md border border-border sm:row-span-2 sm:w-40 sm:self-start" />
+            <Gallery title={project.title} preview={project.preview.image}
+              images={project.screenshots?.length ? project.screenshots : [{ thumbnail: project.preview.image, caption: project.title }]} />
             <h3 className="font-semibold text-lg">{project.title}</h3>
             <div className="col-span-full min-w-0 space-y-2 sm:col-start-2">
               <p className="max-w-prose text-sm leading-relaxed sm:text-base">{project.preview.summary}</p>

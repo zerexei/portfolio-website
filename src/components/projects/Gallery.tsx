@@ -7,16 +7,23 @@ interface GalleryProps {
   images: Screenshot[];
   title: string;
   cover?: boolean;
+  preview?: string;
 }
 
-export function Gallery({ images, title, cover = false }: GalleryProps) {
+export function Gallery({ images, title, preview, cover = false }: GalleryProps) {
   const [index, setIndex] = useState<number | null>(null);
   const move = (delta: number) =>
     setIndex(i => i === null ? null : (i + delta + images.length) % images.length);
 
   return (
     <>
-      {cover ? (
+      {preview ? (
+        <button type="button" aria-label={`View ${title} screenshots`} aria-haspopup="dialog"
+          onClick={() => setIndex(0)}
+          className="w-20 cursor-zoom-in overflow-hidden rounded-md border border-border hover:border-primary focus-visible:outline-2 focus-visible:outline-primary sm:row-span-2 sm:w-40 sm:self-start">
+          <img src={preview} alt="" width={340} height={212} loading="lazy" />
+        </button>
+      ) : cover ? (
         <button type="button" onClick={() => setIndex(0)} aria-label={`View ${title} screenshots`}
           className="group relative block w-full shrink-0 cursor-zoom-in border-b border-border focus-visible:outline-2 focus-visible:outline-primary focus-visible:-outline-offset-2">
           <img src={images[0].thumbnail} alt="" loading="lazy" className="w-full aspect-video object-cover object-top" />
