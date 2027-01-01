@@ -1,23 +1,38 @@
 {
-  "version": 1,
   "skills": {
     "adrelle-design-system": {
-      "source": "adrelle-invent/design-system",
-      "sourceType": "github",
+      "commit": "d4b1bf3ea37eb4df83859039f84da72c59e47317",
+      "computedHash": "7f4a5ddc9a3dd555540f45bff24b6b6c5b6e6233566a7509e3f066390f483e0f",
       "skillPath": ".agents/skills/adrelle-design-system/SKILL.md",
-      "computedHash": "21651988fa7037305172348c64778e188ccd75b823c4bcbc1e46fe9c6a54ac39"
+      "source": "zerexei/software-engineering",
+      "sourceType": "github"
     },
     "frontend-core": {
-      "source": "adrelle-invent/design-system",
-      "sourceType": "github",
+      "computedHash": "fdf0f9bc586010edd6898c414de271f9637d2d57a585f55213ba361906272278",
       "skillPath": ".agents/skills/frontend-core/SKILL.md",
-      "computedHash": "b469da1832f4b5d33bb88f7c9613728a044bda71631fe1e590db16206b42eb1a"
+      "source": "adrelle-invent/design-system",
+      "sourceType": "github"
+    },
+    "frontend-react": {
+      "commit": "d4b1bf3ea37eb4df83859039f84da72c59e47317",
+      "computedHash": "6d8c78618b54670e6db9437aaa720917f41b1bbb89e97b0cc3f58f80f12468aa",
+      "skillPath": ".agents/skills/frontend-react/SKILL.md",
+      "source": "zerexei/software-engineering",
+      "sourceType": "github"
+    },
+    "frontend-standards": {
+      "commit": "d4b1bf3ea37eb4df83859039f84da72c59e47317",
+      "computedHash": "587a87852c5173ecdbf165db33c41b750a108a8316a2cd3d80d3d7273b46732e",
+      "skillPath": ".agents/skills/frontend-standards/SKILL.md",
+      "source": "zerexei/software-engineering",
+      "sourceType": "github"
     },
     "react": {
-      "source": "adrelle-invent/design-system",
-      "sourceType": "github",
+      "computedHash": "05d320bc20a56d58262abda19d3844a8a16858ba13bc35eed84d2b499ca6dd1a",
       "skillPath": ".agents/skills/react/SKILL.md",
-      "computedHash": "38b0552ce1d616766194ca1c88b4e6a6e617f4635d4f344531df7a942eca7452"
+      "source": "adrelle-invent/design-system",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
