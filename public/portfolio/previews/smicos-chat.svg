@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title">
+  <title id="title">Red chatbot surrounded by blue typing and delivery bubbles</title>
+  <path fill="#e5efff" d="M0 0h1200v675H0z"/>
+  <path fill="#91b4fc" d="M338 106h124a86 86 0 0 1 86 86v32a86 86 0 0 1-86 86h-97l-62 32q-14 7-11-10l7-31a86 86 0 0 1-47-77v-32a86 86 0 0 1 86-86Z"/>
+  <g fill="white">
+    <circle cx="330" cy="204" r="14"/>
+    <circle cx="379" cy="204" r="14"/>
+    <circle cx="428" cy="204" r="14"/>
+    <path d="M525 189h150a136 136 0 0 1 136 136v16a136 136 0 0 1-136 136H562l-95 49q-18 9-13-12l13-50a136 136 0 0 1-78-123v-16a136 136 0 0 1 136-136Z"/>
+  </g>
+  <g fill="#f12435">
+    <ellipse cx="511" cy="258" rx="19" ry="34" transform="rotate(-42 511 258)"/>
+    <ellipse cx="689" cy="258" rx="19" ry="34" transform="rotate(42 689 258)"/>
+    <ellipse cx="497" cy="347" rx="28" ry="38"/>
+    <ellipse cx="703" cy="347" rx="28" ry="38"/>
+    <path stroke="white" stroke-width="5" d="M600 253C538 253 493 284 493 346C493 407 531 425 600 425S707 407 707 346C707 284 662 253 600 253Z"/>
+  </g>
+  <path fill="#14233c" d="M600 284C548 284 516 300 516 347S546 399 600 399S684 394 684 347S652 284 600 284Z"/>
+  <g fill="none" stroke="#50edff" stroke-linecap="round">
+    <path stroke-width="19" d="M558 328v18m84-18v18"/>
+    <path stroke-width="9" d="M578 362c8 18 36 18 44 0"/>
+  </g>
+  <path fill="#396bea" d="M786 381h76a80 80 0 0 1 80 80v4a80 80 0 0 1-39 69l6 31q3 14-11 7l-54-27h-58a80 80 0 0 1-80-80v-4a80 80 0 0 1 80-80Z"/>
+  <path d="m769 462 22 22 43-44m-10 34 10 10 44-44" fill="none" stroke="white" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -29,10 +29,10 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: "smicos",
-    screenshots: [{ thumbnail: "/portfolio/previews/smicos-large.webp", caption: "Product homepage" }],
+    screenshots: [{ thumbnail: "/portfolio/previews/smicos-chat.svg", caption: "Chatbot illustration · PurpleBug Inc." }],
     preview: {
-      image: "/portfolio/previews/smicos.webp",
-      summary: "I led development of a shared inbox for 8+ CRM and social platforms. I built the WebSocket messaging layer and handled duplicate and out-of-order webhooks.",
+      image: "/portfolio/previews/smicos-chat.svg",
+      summary: "At PurpleBug, I led development of a shared inbox for 8+ CRM and social platforms. I built the WebSocket messaging layer and handled duplicate and out-of-order webhooks.",
       stack: "Laravel · MySQL · Redis · AWS",
       metric: "Production · 10K+ concurrent connections · 50K+ daily events",
     },
