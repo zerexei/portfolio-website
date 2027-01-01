@@ -11,6 +11,10 @@ export const pages: Record<string, PageInfo> = {
     title: "Angelo Arcillas | Software Engineer",
     description: "Software engineer in the Philippines building SaaS products, web applications, API integrations and real-time & event driven architecture.",
   },
+  "/projects": {
+    title: "Projects | Angelo Arcillas",
+    description: "Explore my work in customer engagement, publishing, business operations, event management and service reliability.",
+  },
   "/services": {
     title: "Services | Angelo Arcillas",
     description: "Explore starting prices for web development, API integrations, workflow automation, performance improvements and application support.",

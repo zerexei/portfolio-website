@@ -7,6 +7,7 @@ export interface Project {
   id: string;
   title: string;
   subtitle?: string;
+  preview?: { image: string; summary: string; stack: string; metric?: string };
   group: "professional" | "showcase" | "independent" | "prototype" | "tools";
   description: string;
   tech: string[];
@@ -26,9 +27,15 @@ export interface Project {
 }
 
 export const projects: Project[] = [
-  // ─── Featured System Case Studies ───
   {
     id: "smicos",
+    screenshots: [{ thumbnail: "/portfolio/previews/smicos-large.webp", caption: "Product homepage" }],
+    preview: {
+      image: "/portfolio/previews/smicos.webp",
+      summary: "I led development of a shared inbox for 8+ CRM and social platforms. I built the WebSocket messaging layer and handled duplicate and out-of-order webhooks.",
+      stack: "Laravel · MySQL · Redis · AWS",
+      metric: "Production · 10K+ concurrent connections · 50K+ daily events",
+    },
     group: "professional",
     title: "Smicos",
     subtitle: "PurpleBug Inc. · 2022–2025",
@@ -57,6 +64,12 @@ export const projects: Project[] = [
   },
   {
     id: "ad-publish",
+    screenshots: [{ thumbnail: "/portfolio/previews/publish-large.webp", caption: "Product homepage" }],
+    preview: {
+      image: "/portfolio/previews/publish.webp",
+      summary: "I built a publishing service for X, LinkedIn and Facebook. Background workers track each network separately so a failed post can retry without resending successful ones.",
+      stack: "FastAPI · PostgreSQL · Redis Streams",
+    },
     group: "independent",
     title: "AD. Publish",
     subtitle: "Social media publishing",
@@ -77,6 +90,12 @@ export const projects: Project[] = [
   },
   {
     id: "ad-sentry",
+    preview: {
+      image: "/portfolio/previews/sentry.webp",
+      summary: "I built a pipeline that ingests service logs and groups recurring errors. The dashboard compares request success rates and latency against 30-day reliability targets.",
+      stack: "FastAPI · Redis Streams · PostgreSQL · pgvector",
+      metric: "Earlier local load test · 2M events · ~4.8K events/sec end to end",
+    },
     group: "independent",
     title: "AD. Sentry",
     subtitle: "Service reliability dashboard",
@@ -102,6 +121,59 @@ export const projects: Project[] = [
         { label: "Authenticated build", result: "998 events/sec at a 1,000/sec cap · 30,000/30,000 saved" },
         { label: "Crash recovery", result: "5,000/5,000 events recovered" },
       ],
+    },
+  },
+  {
+    id: "centro",
+    preview: {
+      image: "/portfolio/previews/centro.webp",
+      summary: "I built an agency workspace that turns won deals into client projects and generates invoices from approved timesheets or milestones.",
+      stack: "Laravel · PostgreSQL · Redis · Vue.js",
+    },
+    group: "showcase",
+    title: "AD. Centro",
+    demo: "#",
+    subtitle: "Business operations workspace",
+    description:
+      "Agencies can manage leads, track hours against tasks and share deliverables and invoices through a client portal.",
+    tech: ["Laravel", "PostgreSQL", "Vue.js", "Redis", "Tailwind CSS"],
+    featuredDetails: {
+      problem:
+        "Agency teams had to copy client details from sales tools into project boards and reconcile time logs with invoices by hand.",
+      approach:
+        "When a deal closes, Centro creates the client record and project together. Task timers guard against duplicate starts, and role-based permissions limit access to each organization’s projects.",
+      impact:
+        "Managers can bill from approved hours or milestones. Clients can use a private link to approve work, request changes and download invoices without creating an account.",
+    },
+    screenshots: [
+      { thumbnail: "/portfolio/centro/1. OperationsDashboard.png", caption: "Operations dashboard" },
+      { thumbnail: "/portfolio/centro/2. AttendanceWidget.png", caption: "Attendance and shifts" },
+      { thumbnail: "/portfolio/centro/3. ClientsAndCrmHub.png", caption: "Client management" },
+      { thumbnail: "/portfolio/centro/4. ProjectKanbanBoard.png", caption: "Project board" },
+      { thumbnail: "/portfolio/centro/5. InvoiceBuilderModal.png", caption: "Invoice management" },
+      { thumbnail: "/portfolio/centro/6. ClientPortalProjectView.png", caption: "Client portal" },
+    ],
+  },
+  {
+    id: "ad-stage",
+    screenshots: [{ thumbnail: "/portfolio/previews/stage-large.webp", caption: "Product homepage" }],
+    preview: {
+      image: "/portfolio/previews/stage.webp",
+      summary: "I built a private event platform that limits RSVPs to each household’s reserved seats. Staff can scan QR passes for guests arriving separately or use an offline roster.",
+      stack: "Laravel · Inertia.js · Vue.js · TypeScript",
+    },
+    group: "independent",
+    title: "AD. Stage",
+    subtitle: "Event management and invitations",
+    description:
+      "Event coordinators can publish invitations, collect household RSVPs, arrange seating and check guests in with QR passes.",
+    tech: ["Laravel", "Inertia.js", "Vue.js", "TypeScript"],
+    github: "https://github.com/adrelle-invent/stage",
+    demo: "https://adrelle-stage-app.web.app/",
+    featuredDetails: {
+      problem: "A household may confirm only some of its reserved seats and arrive in separate groups.",
+      approach: "Each household gets a private invitation link. Guests confirm who will attend, and planners assign confirmed guests to tables.",
+      impact: "Staff can check in individual guests as they arrive and use an offline roster if the venue loses connectivity.",
     },
   },
   {
@@ -135,23 +207,14 @@ export const projects: Project[] = [
         "Warnings go out automatically. Commanders review and approve resource deployments, and the audit timeline records each decision.",
     },
   },
-
-  // ─── Other Shipped Products & Repos ───
   {
-    id: "centro",
-    group: "showcase",
-    title: "Centro Workspace",
+    id: "resilient-http-client",
+    group: "tools",
+    title: "Resilient HTTP Client",
     description:
-      "A shared workspace for attendance, project tracking, billing and client access.",
-    tech: ["Laravel", "PostgreSQL", "Vue.js", "Redis", "Tailwind CSS"],
-    screenshots: [
-      { thumbnail: "/portfolio/centro/1. OperationsDashboard.png", caption: "Operations dashboard" },
-      { thumbnail: "/portfolio/centro/2. AttendanceWidget.png", caption: "Attendance and shifts" },
-      { thumbnail: "/portfolio/centro/3. ClientsAndCrmHub.png", caption: "Client management" },
-      { thumbnail: "/portfolio/centro/4. ProjectKanbanBoard.png", caption: "Project board" },
-      { thumbnail: "/portfolio/centro/5. InvoiceBuilderModal.png", caption: "Invoice management" },
-      { thumbnail: "/portfolio/centro/6. ClientPortalProjectView.png", caption: "Client portal" },
-    ],
+      "An asynchronous Python HTTP client with retries, circuit breakers, fallbacks and a Redis-backed failure store.",
+    tech: ["Python", "FastAPI", "AsyncIO", "Redis", "HTTPX"],
+    github: "https://github.com/adrelle-invent/relay",
   },
   {
     id: "kape-calle",
@@ -168,29 +231,11 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "resilient-http-client",
-    group: "tools",
-    title: "Resilient HTTP Client",
-    description:
-      "An asynchronous Python HTTP client built for resilient service-to-service communication, using Circuit Breakers, Retry Policies, Fallbacks, and a Redis Failure Store.",
-    tech: ["Python", "FastAPI", "AsyncIO", "Redis", "HTTPX"],
-    github: "https://github.com/adrelle-invent/resilient-http-client",
-  },
-  {
-    id: "ad-routine",
-    group: "tools",
-    title: "AD. Routine",
-    description:
-      "A deterministic scheduling engine and routine coordinator with capacity-aware planning, state-machine synchronization, and Redis concurrency locking.",
-    tech: ["Laravel", "Vue.js", "Redis", "PostgreSQL", "TypeScript"],
-    github: "https://github.com/adrelle-invent/routine",
-  },
-  {
     id: "observability",
     group: "tools",
     title: "Observability Stack",
     description:
-      "Centralized telemetry and observability setup utilizing OpenTelemetry and the LGTP stack (Loki, Grafana, Tempo, Prometheus) to trace latency and monitor error rates in real-time.",
+      "A monitoring stack that connects logs, traces and metrics to investigate slow requests and rising error rates.",
     tech: [
       "FastAPI",
       "OpenTelemetry",
@@ -200,15 +245,6 @@ export const projects: Project[] = [
       "Tempo",
     ],
     github: "https://github.com/adrelle-invent/Observability",
-  },
-  {
-    id: "second-brain",
-    group: "tools",
-    title: "Second Brain",
-    description:
-      "A backend engineering knowledge base covering distributed system architecture, failure recovery patterns, system design, and technical decision-making.",
-    tech: ["System Design", "Architecture", "Engineering Notes", "Documentation"],
-    github: "https://github.com/zerexei/software-engineering",
   },
   {
     id: "php-core",

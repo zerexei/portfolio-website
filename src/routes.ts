@@ -4,6 +4,11 @@ export const routes = {
     path: "/",
     title: "Home",
   },
+  projects: {
+    name: "projects",
+    path: "/projects",
+    title: "Projects",
+  },
   services: {
     name: "services",
     path: "/services",
