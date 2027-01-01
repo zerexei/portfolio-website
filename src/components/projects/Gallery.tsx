@@ -18,7 +18,7 @@ export function Gallery({ images, title, preview, cover = false }: GalleryProps)
         <button type="button" aria-label={`View ${title} screenshots`} aria-haspopup="dialog"
           onClick={() => setIndex(0)}
           className="w-20 cursor-zoom-in overflow-hidden rounded-md border border-border hover:border-primary focus-visible:outline-2 focus-visible:outline-primary sm:row-span-2 sm:w-40 sm:self-start">
-          <img src={preview} alt="" width={340} height={212} loading="lazy" />
+          <img src={preview} alt="" loading="lazy" className="w-full aspect-video object-cover object-top" />
         </button>
       ) : cover ? (
         <button type="button" aria-haspopup="dialog" onClick={() => setIndex(0)} aria-label={`View ${title} screenshots`}

@@ -45,7 +45,7 @@ export function ScreenshotViewer({ title, images, initialIndex, onClose }: Scree
           </button>
         </div>
       </div>
-      <div key={index} className="flex w-full border-y border-border bg-background"
+      <div className="h-[45svh] w-full border-y border-border bg-neutral md:h-[65svh]"
         onTouchStart={event => {
           const first = event.touches[0];
           touch.current = event.touches.length === 1 ? { x: first.clientX, y: first.clientY } : null;
@@ -60,9 +60,9 @@ export function ScreenshotViewer({ title, images, initialIndex, onClose }: Scree
             show(index + (dx < 0 ? 1 : -1));
           }
         }}>
-        <img src={current.thumbnail} alt={current.caption} className="w-full max-h-[70dvh] object-contain" />
+        <img src={current.thumbnail} alt={current.caption} className="size-full object-contain" />
       </div>
-      <div className="flex items-center gap-3 px-4 py-3 sm:gap-5 sm:px-6">
+      <div className="flex min-h-16 items-center gap-3 px-4 py-3 sm:gap-5 sm:px-6">
         <p className="flex-1 text-sm font-medium" aria-live="polite" aria-atomic="true">
           {multiple && <span className="sr-only">Image {index + 1} of {images.length}. </span>}
           {current.caption}
